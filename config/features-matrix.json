@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "project": "P012-jw-solutions-Formatter",
+  "tool": "jw-code-formatter",
+  "description": "Inventario maestro Free/Pay de P012. Fuente de verdad para scripts/build_public.py y assets/js/ui-controller.js.",
+  "shared_files": [
+    "_headers",
+    "index.html",
+    "config/site.config.json",
+    "config/documentation-languages.js",
+    "assets/brand/favicon.svg",
+    "assets/brand/logo-horizontal.svg",
+    "assets/brand/logo-horizontal-dark.svg",
+    "assets/brand/og-default.svg",
+    "assets/brand/badge-formatted-with-jw.svg",
+    "assets/css/tokens.css",
+    "assets/css/base.css",
+    "assets/css/workspace.css",
+    "assets/css/editorial.css",
+    "assets/css/network-footer.css",
+    "assets/js/app.js",
+    "assets/js/ui-controller.js",
+    "assets/js/i18n.js",
+    "assets/js/academy-cta.js",
+    "assets/js/weekly-tips.js",
+    "assets/js/locales/es.js",
+    "assets/js/locales/en.js",
+    "assets/js/locales/pt-BR.js",
+    "assets/js/locales/pt-PT.js",
+    "assets/js/locales/fr.js",
+    "assets/js/locales/de.js",
+    "assets/js/locales/it.js",
+    "content/weekly-tips/manifest.json"
+  ],
+  "features": [
+    {
+      "id": "editor",
+      "name": "Editor de código CodeMirror 6 (10 lenguajes)",
+      "tier": "free",
+      "status": "ready",
+      "files": [
+        "assets/js/editor.js"
+      ]
+    },
+    {
+      "id": "language_detect",
+      "name": "Selector y auto-detección de 10 lenguajes",
+      "tier": "free",
+      "status": "ready",
+      "files": [
+        "assets/js/detect.js"
+      ]
+    },
+    {
+      "id": "format_engines",
+      "name": "Motores deterministas (Prettier, sql-formatter, JSON estricto) y normalizador",
+      "tier": "free",
+      "status": "ready",
+      "files": [
+        "assets/js/formatters.js"
+      ]
+    },
+    {
+      "id": "doc_templates",
+      "name": "Plantillas de docstrings/JSDoc en 7 idiomas",
+      "tier": "free",
+      "status": "ready",
+      "files": [
+        "assets/js/doc-generator.js"
+      ]
+    },
+    {
+      "id": "quick_actions",
+      "name": "Copiar, descargar y copiar como Markdown",
+      "tier": "free",
+      "status": "ready",
+      "files": [
+        "assets/js/actions.js"
+      ]
+    },
+    {
+      "id": "local_history",
+      "name": "Historial local en navegador (últimos 10)",
+      "tier": "free",
+      "status": "ready",
+      "files": [
+        "assets/js/history.js"
+      ]
+    },
+    {
+      "id": "diff_view",
+      "name": "Vista comparativa Antes/Después",
+      "tier": "free",
+      "status": "ready",
+      "files": [
+        "assets/js/diff-view.js"
+      ]
+    },
+    {
+      "id": "json_docs",
+      "name": "Documentación estructurada externa para JSON (RFC 8259)",
+      "tier": "free",
+      "status": "ready",
+      "files": [
+        "assets/js/json-documentation-adapter.js",
+        "assets/js/structured-doc-ui.js"
+      ]
+    },
+    {
+      "id": "extended_detail",
+      "name": "Documentación de nivel Ampliado y resúmenes profundos",
+      "tier": "pay",
+      "status": "ready",
+      "files": []
+    },
+    {
+      "id": "ai_autodoc",
+      "name": "Auto-Doc asistido por IA y diagnóstico/corrección avanzada",
+      "tier": "pay",
+      "status": "ready",
+      "files": [
+        "assets/js/pro/pro-panel.js"
+      ]
+    },
+    {
+      "id": "single_session",
+      "name": "Cuenta PRO con control de sesión única y sincronización",
+      "tier": "pay",
+      "status": "ready",
+      "files": []
+    }
+  ]
+}

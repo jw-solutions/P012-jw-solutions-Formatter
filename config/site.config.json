@@ -1,0 +1,30 @@
+{
+  "project": "P012-jw-solutions-Formatter",
+  "brandName": "JW Code Formatter",
+  "tagline": "Code Formatter & Auto-Doc AI",
+  "domain": "https://formatter.jw-solutions.com",
+  "domainStatus": "confirmed",
+  "apiBase": "https://api.jw-solutions.com",
+  "newsletterEndpoint": "https://api.jw-solutions.com/api/newsletter/subscribe",
+  "ecosystem": {
+    "corporate": {
+      "id": "P001",
+      "name": "jw-solutions.com",
+      "url": "https://jw-solutions.com",
+      "status": "active"
+    },
+    "academy": {
+      "id": "P011",
+      "name": "CodeLab Studio",
+      "url": "https://codelab.jw-solutions.com",
+      "fallbackUrl": "https://jw-solutions.com/#contacto",
+      "status": "confirmed"
+    },
+    "fx": {
+      "id": "P013",
+      "name": "RateCents",
+      "url": "https://ratecents.jw-solutions.com",
+      "status": "confirmed"
+    }
+  }
+}

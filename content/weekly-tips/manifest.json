@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "project": "P012-jw-solutions-Formatter",
+  "tips": [
+    {
+      "slug": "dax-var-return-formatting",
+      "language": "dax",
+      "published_at": "2026-11-28",
+      "category": "DAX & BI",
+      "title": "DAX legible con VAR / RETURN y DIVIDE seguro",
+      "excerpt": "Aísla subexpresiones con VAR para evitar evaluaciones duplicadas y facilitar el mantenimiento de medidas en Power BI.",
+      "snippet": "Margen Neto % =\nVAR Ventas = CALCULATE(SUM(FactVentas[Monto]))\nVAR Costos = CALCULATE(SUM(FactVentas[Costo]))\nRETURN\n    DIVIDE(Ventas - Costos, Ventas, 0)",
+      "i18n": {
+        "es": {
+          "title": "DAX legible con VAR / RETURN y DIVIDE seguro",
+          "excerpt": "Aísla subexpresiones con VAR para evitar evaluaciones duplicadas y facilitar el mantenimiento de medidas en Power BI.",
+          "category": "DAX & BI"
+        },
+        "en": {
+          "title": "Readable DAX with VAR / RETURN and safe DIVIDE",
+          "excerpt": "Isolate sub-expressions with VAR to avoid duplicate evaluations and keep Power BI measures maintainable.",
+          "category": "DAX & BI"
+        }
+      }
+    },
+    {
+      "slug": "sql-cte-readable-queries",
+      "language": "sql",
+      "published_at": "2026-11-24",
+      "category": "SQL Standards",
+      "title": "Sustituye subconsultas anidadas por CTEs formateadas",
+      "excerpt": "Las Common Table Expressions con palabras clave en mayúsculas reducen errores en revisiones de código y auditorías.",
+      "snippet": "WITH paid_orders AS (\n  SELECT customer_id, SUM(total_amount) AS spent\n  FROM orders\n  WHERE status = 'paid'\n  GROUP BY customer_id\n)\nSELECT c.full_name, p.spent\nFROM customers c\nINNER JOIN paid_orders p ON p.customer_id = c.customer_id\nORDER BY p.spent DESC;",
+      "i18n": {
+        "es": {
+          "title": "Sustituye subconsultas anidadas por CTEs formateadas",
+          "excerpt": "Las Common Table Expressions con palabras clave en mayúsculas reducen errores en revisiones de código y auditorías.",
+          "category": "SQL Standards"
+        },
+        "en": {
+          "title": "Replace nested subqueries with clean formatted CTEs",
+          "excerpt": "Common Table Expressions with uppercase keywords cut review friction and make analytics queries auditable.",
+          "category": "SQL Standards"
+        }
+      }
+    },
+    {
+      "slug": "python-312-match-case-pep8",
+      "language": "python",
+      "published_at": "2026-11-20",
+      "category": "Python PEP 8",
+      "title": "Python 3.12: match/case limpio con tipado estricto",
+      "excerpt": "Combina pattern matching estructural con type hints y docstrings consistentes para flujos de decisión sin cascadas de if/elif.",
+      "snippet": "def clasificar_estado(codigo: int) -> str:\n    match codigo:\n        case 200 | 201:\n            return 'ok'\n        case 400 | 422:\n            return 'cliente'\n        case _:\n            return 'servidor'\n",
+      "i18n": {
+        "es": {
+          "title": "Python 3.12: match/case limpio con tipado estricto",
+          "excerpt": "Combina pattern matching estructural con type hints y docstrings consistentes para flujos de decisión sin cascadas de if/elif.",
+          "category": "Python PEP 8"
+        },
+        "en": {
+          "title": "Python 3.12: clean match/case blocks with strict typing",
+          "excerpt": "Pair structural pattern matching with type hints and concise docstrings instead of long if/elif chains.",
+          "category": "Python PEP 8"
+        }
+      }
+    },
+    {
+      "slug": "typescript-discriminated-unions",
+      "language": "typescript",
+      "published_at": "2026-11-16",
+      "category": "TypeScript",
+      "title": "Uniones discriminadas exhaustivas en TypeScript",
+      "excerpt": "Elimina tipos any y asegura cobertura total en tiempo de compilación con uniones discriminadas y JSDoc.",
+      "snippet": "type FormatResult =\n  | { ok: true; code: string; engine: string }\n  | { ok: false; error: string };\n\nexport function summarizeResult(res: FormatResult): string {\n  return res.ok ? `${res.engine}: ${res.code.length} chars` : `Error: ${res.error}`;\n}\n",
+      "i18n": {
+        "es": {
+          "title": "Uniones discriminadas exhaustivas en TypeScript",
+          "excerpt": "Elimina tipos any y asegura cobertura total en tiempo de compilación con uniones discriminadas y JSDoc.",
+          "category": "TypeScript"
+        },
+        "en": {
+          "title": "Exhaustive discriminated unions in TypeScript",
+          "excerpt": "Replace loose any types with compile-time exhaustive unions and structured JSDoc.",
+          "category": "TypeScript"
+        }
+      }
+    },
+    {
+      "slug": "json-rfc-8259-strict-docs",
+      "language": "json",
+      "published_at": "2026-11-12",
+      "category": "JSON RFC 8259",
+      "title": "JSON estricto RFC 8259: documentación externa sin romper parsers",
+      "excerpt": "Evita comas finales y comentarios no estándar en configuraciones críticas generando anexos Markdown/JSON externos.",
+      "snippet": "{\n  \"project\": \"P012-jw-solutions-Formatter\",\n  \"strictRfc8259\": true,\n  \"maxBytes\": 16384,\n  \"engines\": [\"Prettier\", \"sql-formatter\", \"JSON\"]\n}",
+      "i18n": {
+        "es": {
+          "title": "JSON estricto RFC 8259: documentación externa sin romper parsers",
+          "excerpt": "Evita comas finales y comentarios no estándar en configuraciones críticas generando anexos Markdown/JSON externos.",
+          "category": "JSON RFC 8259"
+        },
+        "en": {
+          "title": "Strict RFC 8259 JSON: external docs without breaking parsers",
+          "excerpt": "Avoid trailing commas and non-standard comments in critical configs by exporting companion Markdown/JSON docs.",
+          "category": "JSON RFC 8259"
+        }
+      }
+    }
+  ]
+}

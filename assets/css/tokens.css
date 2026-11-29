@@ -1,0 +1,51 @@
+/* P012 JW Code Formatter — Design Tokens (WCAG 2.2 AA) */
+:root {
+  --p12-bg: #f7f9fc;
+  --p12-surface: #ffffff;
+  --p12-surface-alt: #eef2f7;
+  --p12-border: #d4dce8;
+  --p12-border-strong: #94a3b8;
+  --p12-text: #0f172a;
+  --p12-text-muted: #475569;
+  --p12-primary: #0b5fff;
+  --p12-primary-hover: #0044cc;
+  --p12-primary-soft: #e8f0ff;
+  --p12-accent: #0f766e;
+  --p12-accent-soft: #e6f7f5;
+  --p12-pro: #b45309;
+  --p12-pro-soft: #fef3c7;
+  --p12-danger: #b91c1c;
+  --p12-danger-soft: #fee2e2;
+  --p12-code-bg: #0f172a;
+  --p12-code-text: #e2e8f0;
+  --p12-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.05);
+  --p12-radius-sm: 6px;
+  --p12-radius: 10px;
+  --p12-radius-lg: 14px;
+  --p12-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --p12-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --p12-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --p12-container: 1180px;
+}
+
+:root[data-theme='dark'] {
+  --p12-bg: #0b1120;
+  --p12-surface: #111a2e;
+  --p12-surface-alt: #1a2540;
+  --p12-border: #293856;
+  --p12-border-strong: #475569;
+  --p12-text: #f1f5f9;
+  --p12-text-muted: #94a3b8;
+  --p12-primary: #3b82f6;
+  --p12-primary-hover: #2563eb;
+  --p12-primary-soft: rgba(59, 130, 246, 0.16);
+  --p12-accent: #2dd4bf;
+  --p12-accent-soft: rgba(45, 212, 191, 0.14);
+  --p12-pro: #f59e0b;
+  --p12-pro-soft: rgba(245, 158, 11, 0.16);
+  --p12-danger: #f87171;
+  --p12-danger-soft: rgba(248, 113, 113, 0.16);
+  --p12-code-bg: #090e1a;
+  --p12-code-text: #e2e8f0;
+  --p12-shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 28px rgba(0, 0, 0, 0.3);
+}

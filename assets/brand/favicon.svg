@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="JW Code Formatter">
+  <defs>
+    <linearGradient id="p12-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B5FFF"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#p12-grad)"/>
+  <path d="M24 18c-3.5 0-5 2-5 5.5v4c0 2.5-1.5 4-4 4.5 2.5.5 4 2 4 4.5v4c0 3.5 1.5 5.5 5 5.5" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 18c3.5 0 5 2 5 5.5v4c0 2.5 1.5 4 4 4.5-2.5.5-4 2-4 4.5v4c0 3.5-1.5 5.5-5 5.5" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="26" r="2.8" fill="#5EEAD4"/>
+  <path d="M32 34v7l-2.5 3" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
