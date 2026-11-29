@@ -13,6 +13,7 @@ import { loadHistory, pushHistory, clearHistory } from './history.js';
 import { loadAcademyConfig, updateAcademyCta } from './academy-cta.js';
 import { initWeeklyTips } from './weekly-tips.js';
 import { DOC_LANGUAGES, DEFAULT_DOC_LANGUAGE } from '../../config/documentation-languages.js';
+import { initGa4Consent } from './ga4-consent.js';
 
 const SAMPLES = {
   sql: "select c.customer_id, c.full_name, sum(o.total_amount) as total_spent from customers c inner join orders o on o.customer_id = c.customer_id where o.status = 'paid' group by c.customer_id, c.full_name order by total_spent desc;",
@@ -334,3 +335,5 @@ async function boot() {
 boot().catch((err) => {
   setStatus(`Init error: ${err.message}`, true);
 });
+
+initGa4Consent();

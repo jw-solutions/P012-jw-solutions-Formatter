@@ -30,7 +30,8 @@
     "assets/js/locales/fr.js",
     "assets/js/locales/de.js",
     "assets/js/locales/it.js",
-    "content/weekly-tips/manifest.json"
+    "content/weekly-tips/manifest.json",
+    "assets/js/ga4-consent.js"
   ],
   "features": [
     {
