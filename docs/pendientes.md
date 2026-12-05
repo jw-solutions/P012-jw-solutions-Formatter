@@ -26,6 +26,6 @@ Estándar de Doble Semáforo:
 
 | ID | Hallazgo / Acción Pendiente | Severidad | Progreso | Notas |
 | --- | --- | :---: | :---: | --- |
-| PT-01 | Publicar rama raíz estática en Cloudflare Pages (`https://formatter.jw-solutions.com`) | 🟡 | ⚠️ | Commit `ece4a7f` pusheado a `origin/main` ✅; **acción requerida en Dashboard de Cloudflare Pages:** cambiar *Build output directory* de `dist-public` a `/` (raíz) y relanzar deploy para servir el nuevo `{CF}`, `/tips/*/index.html`, `sitemap.xml` y header móvil 1 fila (`57px`). |
+| PT-01 | Publicar rama raíz estática en Cloudflare Workers (`https://formatter.jw-solutions.com`) | 🟡 | ✅ | Completado (`2026-12-05`). `wrangler.jsonc` + `.assetsignore` + `build_public.py` desplegados (`90a2d28`); verificado en vivo: `200 OK` en `/`, `/tips/*/index.html`, `/sitemap.xml`, `/robots.txt`, `{CF}` activo, `header=57.0px`, `overflow=0px`, `mobile_nav=True`, `quick_modal=True`, `focus_return=True`, `0` errores CSP. |
 | PT-02 | Activar enlace de salida en el portal corporativo (`docs/GuiaEnlaceP001.md`) tras confirmar despliegue Edge | 🟢 | 🧊 | Documentado sin modificar el portal corporativo en este turno. |
 | PT-03 | Habilitar URL final de TasaKambio en `.ecosystem-strip` cuando salga de estado provisional | 🟢 | 🧊 | Mantenido actualmente sin etiqueta `<a>` ni URL activa. |

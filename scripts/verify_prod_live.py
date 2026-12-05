@@ -38,9 +38,11 @@ def main() -> None:
                 xfo = hdrs.get("x-frame-options", "MISSING")
                 xcto = hdrs.get("x-content-type-options", "MISSING")
                 etag = hdrs.get("etag", "NONE")
+                has_nav = 'id="cf-mobile-nav"' in body
+                has_logo = "logo-formatter.svg" in body
                 extra = (
                     f" | XFO={xfo} | XCTO={xcto} | ETag={etag} | CSP_OK={('esm.sh' in csp)} "
-                    f"| mobile_nav={('id=\"cf-mobile-nav\"' in body)} | cf_logo={('logo-formatter.svg' in body)}"
+                    f"| mobile_nav={has_nav} | cf_logo={has_logo}"
                 )
             print(f"  {st} {u}{extra}")
         except Exception as exc:

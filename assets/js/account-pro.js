@@ -100,6 +100,7 @@ export function initAccountPro() {
       const res = await postJson(endpoint, { email, password });
       if (res.ok) {
         activeUser = res.data?.user || { email };
+        try { localStorage.setItem('cf.has_session', '1'); } catch { /* ignorar */ }
         syncAccountUI();
         closeAuth();
         toast(t('authSuccess'));
@@ -118,6 +119,7 @@ export function initAccountPro() {
       /* degradación elegante */
     }
     activeUser = null;
+    try { localStorage.removeItem('cf.has_session'); } catch { /* ignorar */ }
     syncAccountUI();
     toast(t('logoutDone'));
   });
@@ -135,7 +137,10 @@ export function initAccountPro() {
   syncAccountUI();
   document.addEventListener('cf:lang', syncAccountUI);
 
-  if (typeof location !== 'undefined' && !['localhost', '127.0.0.1'].includes(location.hostname)) {
+  let hasSessionHint = false;
+  try { hasSessionHint = localStorage.getItem('cf.has_session') === '1'; } catch { /* ignorar */ }
+
+  if (hasSessionHint && typeof location !== 'undefined' && !['localhost', '127.0.0.1'].includes(location.hostname)) {
     getJson('/api/auth/me')
       .then((res) => {
         if (res.ok && res.data?.user?.email) {
