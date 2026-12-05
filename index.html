@@ -216,12 +216,12 @@
         </div>
       </section>
 
-      <!-- CTA contextual a la Academia (P011-jw-solutions-CodeLabStudio) + Historial Local -->
+      <!-- CTA contextual a la Academia (CodeLabStudio) + Historial Local -->
       <div class="cf-workspace-grid">
         <aside id="academy-cta" class="cf-card cf-academy-cta" aria-labelledby="cf-academy-cta-title">
           <div>
             <div class="cf-editor-card__meta">
-              <span class="cf-tag" data-i18n="academyTag">Academia · CodeLab Studio (P011)</span>
+              <span class="cf-tag" data-i18n="academyTag">Academia · CodeLabStudio</span>
               <span id="cf-academy-cta-lang" class="cf-badge">SQL</span>
             </div>
             <h2 id="cf-academy-cta-title" class="cf-academy-cta__title" data-i18n="academyTitleDefault">Domina estándares de código limpio paso a paso</h2>
@@ -268,7 +268,7 @@
       </section>
     </section>
 
-    <!-- VITRINA EDITORIAL · WEEKLY TIPS (Clon arquitectónico de P001 con identidad P012) -->
+    <!-- VITRINA EDITORIAL · WEEKLY TIPS -->
     <section id="weekly-tips" class="p12-editorial-section" aria-labelledby="p12-tips-title">
       <div class="cf-container">
         <div class="p12-editorial-header">
@@ -335,52 +335,88 @@
     </section>
   </main>
 
-  <!-- Pie de página "Explore More jw-solutions" estilo network -->
+  <!-- Pie de página "+ jw-solutions" (franja 1x4 con tooltips) -->
   <footer id="explore-network" class="p12-network-footer" aria-labelledby="p12-network-title">
     <div class="cf-container">
-      <div class="p12-network-head">
-        <span class="cf-tag" data-i18n="netTag">Red de productos</span>
-        <h2 id="p12-network-title" class="p12-network-title" data-i18n="netTitle">Explore More jw-solutions</h2>
-        <p class="cf-muted" data-i18n="netSubtitle">Herramientas independientes y servicios diseñados con foco en velocidad, claridad y control.</p>
-      </div>
+      <section class="p12-network-block" aria-labelledby="p12-network-title">
+        <div class="p12-network-head">
+          <h2 id="p12-network-title" class="p12-network-title" aria-label="Más sitios de jw-solutions" data-i18n-aria="netAria">
+            <span class="p12-network-plus" aria-hidden="true">+</span>
+            <span class="p12-network-brand">jw-solutions</span>
+          </h2>
+          <p class="p12-network-subtitle" data-i18n="netSubtitle">Sitios y herramientas activas del ecosistema JW Solutions.</p>
+        </div>
 
-      <div class="p12-network-grid">
-        <article class="p12-network-card">
-          <div>
-            <div class="p12-network-card__head">
-              <h3 class="p12-network-card__title">jw-solutions.com</h3>
-              <span class="cf-badge cf-badge--neutral">P001</span>
-            </div>
-            <p class="p12-network-card__desc" data-i18n="netP001Desc">Consultoría tecnológica, analítica de datos, automatización y Vitrina Editorial semanal.</p>
+        <div class="ecosystem-strip" id="ecosystem-strip">
+          <!-- 1. JW Solutions -->
+          <div class="eco-item">
+            <a id="eco-link-hub" class="eco-link" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer" aria-describedby="eco-tip-hub">
+              <span class="eco-left">
+                <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                  <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                  <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+                </svg>
+                <span class="eco-name">JW Solutions</span>
+              </span>
+              <span class="eco-tag" data-i18n="ecoTagHub">Hub</span>
+            </a>
+            <div class="eco-tooltip" id="eco-tip-hub" role="tooltip" data-i18n="ecoTipHub">Portal central de arquitectura, soluciones digitales y productos web.</div>
           </div>
-          <a id="p12-net-p001-link" class="p12-network-card__link" href="https://jw-solutions.com" target="_blank" rel="noopener noreferrer" data-i18n="netP001Cta">Visitar jw-solutions.com</a>
-        </article>
 
-        <article class="p12-network-card">
-          <div>
-            <div class="p12-network-card__head">
-              <h3 class="p12-network-card__title">CodeLab Studio</h3>
-              <span class="cf-badge cf-badge--neutral">P011</span>
-            </div>
-            <p class="p12-network-card__desc" data-i18n="netP011Desc">Aprendizaje guiado por rutas, retos progresivos y práctica de código en 10 lenguajes.</p>
+          <!-- 2. CodeLabStudio -->
+          <div class="eco-item">
+            <a id="eco-link-academy" class="eco-link" href="https://codelab.jw-solutions.com/" target="_blank" rel="noopener noreferrer" aria-describedby="eco-tip-academy">
+              <span class="eco-left">
+                <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2"></rect>
+                  <polyline points="9 9 6 11 9 13"></polyline>
+                  <polyline points="15 9 18 11 15 13"></polyline>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                </svg>
+                <span class="eco-name">CodeLabStudio</span>
+              </span>
+              <span class="eco-tag" data-i18n="ecoTagAcademy">Academia</span>
+            </a>
+            <div class="eco-tooltip" id="eco-tip-academy" role="tooltip" data-i18n="ecoTipAcademy">Rutas prácticas de desarrollo, laboratorios guiados y tips semanales.</div>
           </div>
-          <a id="p12-net-p011-link" class="p12-network-card__link" href="https://codelab.jw-solutions.com" target="_blank" rel="noopener noreferrer" data-i18n="netP011Cta">Explorar CodeLab Studio</a>
-        </article>
 
-        <article class="p12-network-card">
-          <div>
-            <div class="p12-network-card__head">
-              <h3 class="p12-network-card__title">RateCents</h3>
-              <span class="cf-badge cf-badge--neutral">P013</span>
-            </div>
-            <p class="p12-network-card__desc" data-i18n="netP013Desc">Calculadora de conversión de divisas, historial y proyección de tasas en tiempo real.</p>
+          <!-- 3. Code Formatter (sitio actual) -->
+          <div class="eco-item is-current">
+            <a id="eco-link-formatter" class="eco-link" href="#cf-main" aria-current="page" aria-describedby="eco-tip-formatter">
+              <span class="eco-left">
+                <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M8 4H6a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h2"></path>
+                  <path d="M16 4h2a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-2"></path>
+                </svg>
+                <span class="eco-name">Code Formatter</span>
+              </span>
+              <span class="eco-tag" data-i18n="ecoTagTool">Herramienta</span>
+            </a>
+            <div class="eco-tooltip" id="eco-tip-formatter" role="tooltip" data-i18n="ecoTipTool">Formateador, validador y limpiador de código multi-lenguaje en cliente.</div>
           </div>
-          <a id="p12-net-p013-link" class="p12-network-card__link" href="https://ratecents.jw-solutions.com" target="_blank" rel="noopener noreferrer" data-i18n="netP013Cta">Explorar RateCents</a>
-        </article>
-      </div>
+
+          <!-- 4. TasaKambio -->
+          <div class="eco-item">
+            <a id="eco-link-calculator" class="eco-link" href="https://ratecents.jw-solutions.com/" target="_blank" rel="noopener noreferrer" aria-describedby="eco-tip-calc">
+              <span class="eco-left">
+                <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="17 1 21 5 17 9"></polyline>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <polyline points="7 23 3 19 7 15"></polyline>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+                <span class="eco-name">TasaKambio</span>
+              </span>
+              <span class="eco-tag" data-i18n="ecoTagCalc">Calculadora</span>
+            </a>
+            <div class="eco-tooltip" id="eco-tip-calc" role="tooltip" data-i18n="ecoTipCalc">Calculadora cambiaria rápida y comparador de tasas en tiempo real.</div>
+          </div>
+        </div>
+      </section>
 
       <div class="p12-footer-legal">
-        <p>&copy; <span data-i18n="footRights">JW Solutions · P012 JW Code Formatter</span></p>
+        <p>&copy; <span data-i18n="footRights">2026 JW Code Formatter</span></p>
         <div class="p12-footer-legal__links">
           <a href="https://jw-solutions.com/privacidad/" target="_blank" rel="noopener noreferrer" data-i18n="footPrivacy">Privacidad</a>
           <a href="https://jw-solutions.com/terminos/" target="_blank" rel="noopener noreferrer" data-i18n="footTerms">Términos</a>

@@ -120,10 +120,16 @@ class TestBuildPublicAndSecurity(unittest.TestCase):
         assert not re.search(r"segubot|p014", json.dumps(cfg), re.IGNORECASE)
 
         index_html = (ROOT / "index.html").read_text(encoding="utf-8")
-        assert 'id="p12-net-p001-link"' in index_html
-        assert 'id="p12-net-p011-link"' in index_html
-        assert 'id="p12-net-p013-link"' in index_html
-        assert 'href="https://ratecents.jw-solutions.com"' in index_html
+        assert 'class="ecosystem-strip"' in index_html
+        assert 'id="eco-link-hub"' in index_html
+        assert 'id="eco-link-academy"' in index_html
+        assert 'id="eco-link-formatter"' in index_html
+        assert 'id="eco-link-calculator"' in index_html
+        assert 'class="eco-item is-current"' in index_html
+        assert 'aria-current="page"' in index_html
+        assert 'role="tooltip"' in index_html
+        assert 'href="https://ratecents.jw-solutions.com/"' in index_html
+        assert not re.search(r"\bP0\d{2}\b", index_html), "Código interno P0xx expuesto en index.html"
 
     def test_source_tree_has_no_p014_or_insecure_dom(self) -> None:
         for path in [ROOT / "index.html", *(ROOT / "assets" / "js").rglob("*.js")]:
