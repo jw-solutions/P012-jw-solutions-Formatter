@@ -1,49 +1,47 @@
-# Guía de Despliegue y Dominio — P012-jw-solutions-Formatter
+# Guía de Despliegue y Dominio — JW Code Formatter
 
-Guía operativa para publicar **P012 JW Code Formatter** en su dominio independiente con **cero sobrecarga en el VPS `107.172.159.114` (`MemoryMax=768M`)**.
-
----
-
-## 1. Arquitectura de Despliegue Recomendada (Cero Carga al VPS)
-- **Alojamiento estático en Edge (Cloudflare Pages):** Sirve `dist-public/` (o la raíz en modo completo cuando se habilite Plan PRO con backend) directamente desde CDN global con TLS automático, respetando `_headers` (CSP estricta, HSTS, `X-Frame-Options: DENY`) y compatible con IPs de Venezuela.
-- **Impacto en VPS `107.172.159.114`:** **0 MB de RAM y 0% CPU**. Toda la lógica determinista (CodeMirror 6, Prettier 3.3.3, sql-formatter 15.4.2, JSON RFC 8259, docstrings, diff view e historial) corre 100% en el navegador del usuario.
-- **Alternativa Nginx estático (solo si se requiere servir localmente sin CDN):** Servir únicamente archivos estáticos sin procesos Node/Python residentes y replicando las cabeceras de `_headers` en la configuración de Nginx.
+Guía operativa para publicar **JW Code Formatter** (`https://formatter.jw-solutions.com/`) bajo el modelo **100 % Hybrid-Static** en Cloudflare Pages, con **0 procesos residentes en el VPS `107.172.159.114` (`MemoryHigh=512M` / `MemoryMax=768M`)**.
 
 ---
 
-## 2. Dominios Confirmados por [J] (Estado Actual)
+## 1. Configuración Exacta en Cloudflare Pages (Raíz `/`)
 
-### A. Dominio definitivo de `P012`: `https://formatter.jw-solutions.com` (Confirmado ✅)
-- Ya configurado en `config/site.config.json` (`domainStatus: "confirmed"`), `index.html` (`canonical`, 8 `hreflang`, `og:url`, `og:image`) y `docs/GuiaEnlaceP001.md`.
+El repositorio ya incluye precompilados en la raíz `/` todos los artefactos estáticos (`index.html`, `/tips/<slug>/index.html`, `sitemap.xml`, `robots.txt` y `_headers`). **No utilizar `dist-public/`.**
 
-### B. URL final de `P011-jw-solutions-CodeLabStudio`: `https://codelab.jw-solutions.com` (Confirmado ✅)
-- Ya configurado en `config/site.config.json` (`ecosystem.academy.status: "confirmed"`), `assets/js/academy-cta.js`, `index.html` (`#cf-academy-cta-link`, `#p12-net-p011-link`) y validado en `tests/test_engines.mjs`.
+En **Cloudflare Dashboard → Workers & Pages → Proyecto Formatter → Settings → Builds & deployments**:
 
-### C. URL final de `P013` (RateCents): `https://ratecents.jw-solutions.com` (Confirmado ✅)
-- Configurado en `config/site.config.json` (`ecosystem.fx.status: "confirmed"`), `index.html` (`#p12-net-p013-link`), `assets/js/app.js` y validado en `tests/test_build_public.py` y `tests/test_engines.mjs`.
+| Campo | Valor Exacto |
+| :--- | :--- |
+| **Production branch** | `main` |
+| **Root directory** | *(vacío)* |
+| **Build command** | *(vacío)* — o `python3 scripts/build_static_pages.py` |
+| **Build output directory** | *(vacío)* o `/` |
+| **Custom domain** | `formatter.jw-solutions.com` (`Active`, TLS Full Strict) |
+
+> **Caché de zona:** Si tras un deploy en estado **Success** el dominio personalizado continúa sirviendo un `ETag` anterior (`CF-Cache-Status: HIT`), ejecutar **Cloudflare → `jw-solutions.com` → Caching → Configuration → Purge Everything**.
 
 ---
 
-## 3. Selección del Build y Comandos de Verificación
+## 2. Compilación y Validación Local Pre-Push
 
-### Modo Público Gratuito (Recomendado para lanzamiento inicial — `dist-public/`)
 ```powershell
 $env:PYTHONIOENCODING="utf-8"
-python scripts/build_public.py
-python -m unittest discover -s tests -p "test_*.py" -v
+python scripts/build_static_pages.py
+Get-ChildItem -Path "assets\js" -Recurse -Filter "*.js" | ForEach-Object { node --check $_.FullName }
 node --test tests/test_engines.mjs
+python tests/test_mvp_integrity.py
+python scripts/smoke_local.py
 ```
-- Publicar exclusivamente el contenido de **`dist-public/`**.
-- Garantía automática: **0 archivos `tier: "pay"`**, **0 nodos `data-cf-commercial`**, `features.runtime.json` en modo `public-free` y hash SHA-256 del `importmap` sincronizado entre `index.html` y `_headers`.
-
-### Modo Completo con Plan PRO (cuando el backend comercial esté activo)
-1. Generar `features.runtime.json` con las features autorizadas (`python scripts/build_public.py --dev` o manifiesto de producción).
-2. Verificar que `connect-src` y `form-action` en `_headers` e `index.html` incluyan únicamente el dominio API oficial.
 
 ---
 
-## 4. Checklist Post-Despliegue
-1. Confirmar cabecera HTTP `Content-Security-Policy` activa y sin `'unsafe-inline'` en `script-src`.
-2. Confirmar en navegador: 0 errores de consola, carga de CodeMirror 6 y formateo en SQL/JSON/TypeScript.
-3. Confirmar `document.documentElement.dataset.cfMode === 'public-free'` en despliegues gratuitos.
-4. Solo tras confirmar los puntos 1–3 y recibir orden explícita de **[J]**, aplicar la referencia de salida en `P001` documentada en `docs/GuiaEnlaceP001.md`.
+## 3. Verificación en Vivo Post-Despliegue y SEO IndexNow
+
+```powershell
+python scripts/verify_prod_live.py
+```
+
+1. Confirmar `200 OK` en `/`, `/tips/dax-var-return-formatting/index.html`, `/sitemap.xml` y `/robots.txt`.
+2. Confirmar cabeceras `Content-Security-Policy` (fuente única con hash SHA-256 del `importmap`), `X-Frame-Options: DENY` y `X-Content-Type-Options: nosniff`.
+3. Confirmar en móvil (`390×844`): header `< 72 px` en 1 fila, `#cf-mobile-nav` operativo, modal `Vista rápida` con botón Copiar y devolución de foco, `overflow = 0 px` y `0` errores de consola/CSP.
+4. **IndexNow:** `.github/workflows/indexnow.yml` envía automáticamente las URLs de `sitemap.xml` en cada `push` a `main` cuando el secreto `INDEXNOW_KEY` está configurado en GitHub Actions.
