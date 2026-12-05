@@ -18,6 +18,7 @@
     "assets/css/workspace.css",
     "assets/css/editorial.css",
     "assets/css/network-footer.css",
+    "assets/css/seasonal-ambient.css",
     "assets/js/app.js",
     "assets/js/ui-controller.js",
     "assets/js/i18n.js",
@@ -31,7 +32,8 @@
     "assets/js/locales/de.js",
     "assets/js/locales/it.js",
     "content/weekly-tips/manifest.json",
-    "assets/js/ga4-consent.js"
+    "assets/js/ga4-consent.js",
+    "assets/js/seasonal-ambient.js"
   ],
   "features": [
     {
