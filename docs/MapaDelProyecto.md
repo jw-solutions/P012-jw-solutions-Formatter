@@ -6,7 +6,7 @@ Inventario de archivos, capa, responsabilidad y matriz de dependencias (`Depende
 | --- | --- | --- | --- | --- |
 | `index.html` | UI / Entrada | Interfaz minimalista Hybrid-Static, header 1 fila móvil (`#cf-mobile-nav`), divulgación progresiva (`#cf-history-section`, `#cf-plans-panel`, `#cf-tips-panel`), bloque Cuenta Gratuita/Nube (sin Newsletter), modal `Vista rápida` con botón Copiar y footer `+ jw-solutions` | `assets/css/*.css`, `assets/js/app.js`, `assets/brand/*` | Navegador, `scripts/build_static_pages.py` |
 | `_headers` | Seguridad / Edge | Cabeceras CSP (sincronizadas con fuente única), HSTS, X-Frame-Options DENY, Referrer-Policy, Permissions-Policy | `scripts/build_static_pages.py` | Cloudflare Pages |
-| `sitemap.xml`, `robots.txt` | SEO | Mapa de URLs (portada + `/tips/<slug>/`) y directivas de indexación | `scripts/build_static_pages.py` | Buscadores / IndexNow |
+| `sitemap.xml`, `robots.txt`, `f199563a49ecdb900eff8984781c5c14.txt` | SEO | Mapa de URLs (portada + `/tips/<slug>/`), directivas de indexación y archivo de verificación IndexNow | `scripts/build_static_pages.py` | Buscadores / IndexNow |
 | `tips/<slug>/index.html` | SEO / Editorial | Páginas dedicadas generadas deterministamente con canonical, OG/Twitter, 8 `hreflang` y JSON-LD `TechArticle` | `scripts/build_static_pages.py`, `assets/js/tip-page.js` | Buscadores, navegación editorial |
 | `config/site.config.json` | Configuración | Dominio confirmado (`formatter.jw-solutions.com`) y metadatos del ecosistema (TasaKambio provisional) | N/A | `academy-cta.js`, `test_engines.mjs` |
 | `config/features-matrix.json`, `features.runtime.json` | Configuración | Inventario de capacidades Freemium / Pro | N/A | `ui-controller.js` |

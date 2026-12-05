@@ -9,6 +9,7 @@
 """
 from __future__ import annotations
 
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -42,6 +43,9 @@ def mirror_root_to_dist(root: Path = ROOT, dist_dir: Path = DIST_DIR) -> None:
         src = root / rel
         if src.is_file():
             shutil.copy2(src, dist_dir / rel)
+    for txt_file in root.glob("*.txt"):
+        if re.fullmatch(r"[a-f0-9]{32}\.txt", txt_file.name):
+            shutil.copy2(txt_file, dist_dir / txt_file.name)
     for rel in PUBLIC_DIRS:
         src = root / rel
         if src.is_dir():
