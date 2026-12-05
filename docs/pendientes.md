@@ -19,7 +19,7 @@ Estándar de Doble Semáforo:
 | T-07 | Cerrar cruce bidireccional en `CodeLabStudio` (isotipo `{CF}`, 7 `<option>` estáticos, corte `16 KB UTF-8` en `dom-safe.js`) | ✅ | Completado (`2026-12-05`). `13` estáticos regenerados, `24/24` `node --check`, `24/24` tests OK. |
 | T-08 | Consolidar `tests/test_mvp_integrity.py`, validar presupuesto en 4 niveles y actualizar Tríada Documental + `GuiaEnlaceP001.md` | ✅ | Completado (`2026-12-05`). `30/30` `node --check`, `7/7` `test_engines.mjs`, `8/8` `test_mvp_integrity.py`. |
 | T-09 | Corregir 6 hallazgos móviles (Edge Android): modal `Vista rápida` + botón copiar + enlace `Leer guía →`, header 1 fila (`57.0px < 72px`) con `#cf-mobile-nav`, desacoplo async de CodeMirror 6, retiro de Newsletter por Cuenta Gratuita, Top Tips móvil sin aplastamiento y verificación en vivo `8012` (`390×844`) | ✅ | Completado (`2026-12-05`). `0px` overflow, `11/11` HTTP 200, foco devuelto en `<dialog>`, `0` `href="#"`, servidor `8012` detenido. |
-| T-10 | Configurar y activar **IndexNow** de extremo a extremo (`f199563a49ecdb900eff8984781c5c14.txt`, `.github/workflows/indexnow.yml`, secreto `INDEXNOW_KEY` en GitHub Actions y verificación `200 OK` en producción) | ⏳ | En proceso (`2026-12-05`). Archivo de verificación generado y build preparado. |
+| T-10 | Configurar y activar **IndexNow** de extremo a extremo (`f199563a49ecdb900eff8984781c5c14.txt`, `.github/workflows/indexnow.yml`, secreto `INDEXNOW_KEY` en GitHub Actions y verificación `200 OK` en producción) | ✅ | Completado (`2026-12-05`). `HTTP 200 OK` verificado en `https://formatter.jw-solutions.com/f199563a49ecdb900eff8984781c5c14.txt`, secreto `INDEXNOW_KEY` registrado vía `gh` y workflow `indexnow.yml` ejecutado en `success` (`run 47573966368`, 9s). |
 
 ---
 
