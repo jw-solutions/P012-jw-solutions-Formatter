@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+.pytest_cache
+CLAUDE.md
+TRAE.md
+dist-public
+docs
+node_modules
+scripts
+tests
+wrangler.jsonc

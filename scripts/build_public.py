@@ -1,22 +1,64 @@
 #!/usr/bin/env python3
-"""Wrapper de compatibilidad para despliegue Hybrid-Static de JW Code Formatter.
+"""Compilador Hybrid-Static para JW Code Formatter (compatible con raíz / y Workers Builds).
 
-Delega la compilación determinista a scripts/build_static_pages.py sin ocultar niveles
-comercialmente (catálogo transparente Freemium -> Pro según Guía Maestra v2.0).
+1. Ejecuta scripts/build_static_pages.py compilando deterministamente en la raíz /:
+   index.html (CSP sincronizada), _headers, /tips/<slug>/index.html, sitemap.xml y robots.txt.
+2. Refleja los mismos entregables públicos de la raíz / en dist-public/ (ignorado en Git)
+   para compatibilidad con pipelines que aún lean --assets=dist-public, sin ocultar niveles
+   comercialmente ni omitir /tips/ o sitemap.xml.
 """
 from __future__ import annotations
 
+import shutil
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+DIST_DIR = ROOT / "dist-public"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_static_pages  # noqa: E402
 
+PUBLIC_FILES = (
+    "index.html",
+    "_headers",
+    "features.runtime.json",
+    "sitemap.xml",
+    "robots.txt",
+)
+PUBLIC_DIRS = (
+    "assets",
+    "config",
+    "content",
+    "tips",
+)
+
+
+def mirror_root_to_dist(root: Path = ROOT, dist_dir: Path = DIST_DIR) -> None:
+    if dist_dir.exists():
+        shutil.rmtree(dist_dir)
+    dist_dir.mkdir(parents=True, exist_ok=True)
+    for rel in PUBLIC_FILES:
+        src = root / rel
+        if src.is_file():
+            shutil.copy2(src, dist_dir / rel)
+    for rel in PUBLIC_DIRS:
+        src = root / rel
+        if src.is_dir():
+            shutil.copytree(
+                src,
+                dist_dir / rel,
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"),
+            )
+
 
 def main() -> int:
-    return build_static_pages.build_all(ROOT)
+    rc = build_static_pages.build_all(ROOT)
+    if rc != 0:
+        return rc
+    mirror_root_to_dist(ROOT, DIST_DIR)
+    print(f"build_public OK: raíz / sincronizada y reflejada en {DIST_DIR.name}/.")
+    return 0
 
 
 if __name__ == "__main__":
