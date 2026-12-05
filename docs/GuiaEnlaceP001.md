@@ -1,13 +1,12 @@
-# Guía de Enlace de Salida desde P001 hacia P012 (Referencia Sin Intervención)
+# Guía de Enlace de Salida desde el Portal Corporativo hacia JW Code Formatter
 
-Este documento prepara la referencia de salida limpia desde **`P001-jw-solutions-website`** hacia el dominio independiente de **`P012-jw-solutions-Formatter`** cuando el Comandante **[J]** confirme el dominio definitivo de producción y autorice la actualización en `P001`.
+Este documento mantiene la referencia de integración limpia desde `https://jw-solutions.com/` hacia el dominio confirmado de **JW Code Formatter** (`https://formatter.jw-solutions.com/`) con el nuevo isotipo `{CF}` y arquitectura 100 % Hybrid-Static en Cloudflare Pages.
 
-> **Regla de aislamiento:** No modificar `P001` hasta que el dominio final de `P012` esté activo con TLS/Cloudflare Pages. No incluir `P014` en ningún enlace ni directorio.
+> **Regla de aislamiento:** No modificar archivos del repositorio corporativo durante despliegues de JW Code Formatter; aplicar únicamente cuando el Comandante **[J]** autorice la intervención en el portal principal.
 
 ---
 
-## 1. Enlace Recomendado en `P001` (Sección de Herramientas / Navegación)
-Sustituir o complementar el enlace interno `/tools/code-formatter/` con salida limpia hacia el dominio independiente de `P012`:
+## 1. Enlace Recomendado en el Portal Corporativo (`#herramientas` bilingüe y `#footer`)
 
 ```html
 <a
@@ -19,12 +18,13 @@ Sustituir o complementar el enlace interno `/tools/code-formatter/` con salida l
 </a>
 ```
 
-*(Dominio definitivo confirmado por [J]: `https://formatter.jw-solutions.com/`. Mantener `P001` sin intervención hasta confirmar el despliegue real en Edge de `P012`.)*
+- **Dominio confirmado:** `https://formatter.jw-solutions.com/`
+- **Isotipo oficial:** `{CF}` (`#0B111E`, borde `#22D3EE`, llaves `{` `#22D3EE`→`#0284C7` y `}` `#3B82F6`→`#1D4ED8`, monograma `CF` `#FFFFFF`).
+- **Ecosistema hermano enlazado:** `https://codelab.jw-solutions.com/` (CodeLabStudio); TasaKambio permanece en estado provisional sin enlace activo.
 
 ---
 
-## 2. Redirección Opcional de `/tools/code-formatter/` en `P001` (`_redirects` Cloudflare Pages)
-Cuando `P012` asuma el tráfico definitivo y se retire la copia embebida en `P001`, añadir en `P001/_redirects`:
+## 2. Redirección Opcional en `_redirects` (Cloudflare Pages del Portal Corporativo)
 
 ```text
 /tools/code-formatter   https://formatter.jw-solutions.com/ 301
@@ -34,7 +34,6 @@ Cuando `P012` asuma el tráfico definitivo y se retire la copia embebida en `P00
 ---
 
 ## 3. Lista de Verificación Pre-Activación
-1. Confirmar DNS y certificado TLS del dominio final de `P012`.
-2. Actualizar `domain` en `config/site.config.json`, `canonical`, `hreflang` y `og:url` en `P012/index.html`.
-3. Ejecutar `python scripts/build_public.py` y validar pruebas en verde.
-4. Solicitar autorización a **[J]** para aplicar el enlace/redirección en `P001`.
+1. Desplegar la raíz estática de JW Code Formatter en Cloudflare Pages (`https://formatter.jw-solutions.com`) verificando HTTP `200 OK` y cabeceras de `_headers`.
+2. Confirmar que `python scripts/build_static_pages.py`, `node --check`, `node --test tests/test_engines.mjs` y `python tests/test_mvp_integrity.py` estén en verde.
+3. Solicitar autorización explícita a **[J]** para activar la redirección y el isotipo `{CF}` en el portal corporativo.

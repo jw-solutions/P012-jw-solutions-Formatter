@@ -1,17 +1,20 @@
-// Orquestador principal de P012 JW Code Formatter (100% cliente, cero innerHTML, cero style inline).
-import { featuresReady, isFeatureOn, hasCommercialFeatures } from './ui-controller.js';
+// Orquestador principal de JW Code Formatter (100% cliente, cero innerHTML, cero style inline).
+// UI crítica (menú móvil, disclosure, Weekly Tips, Vista rápida, cuenta, ecosistema) arranca sin bloquearse por CDN.
+import { featuresReady, isFeatureOn } from './ui-controller.js';
 import { applyI18n, setupLangSelector, t, MAX_CODE_BYTES } from './i18n.js';
-import { initEditor, getCode, setCode, setLanguage } from './editor.js';
 import { detectLanguage, LANG_LABELS } from './detect.js';
 import { formatCode } from './formatters.js';
 import { addDocs, DOC_SUPPORTED } from './doc-generator.js';
 import { analyzeJson, buildDocumentation, toMarkdownDoc } from './json-documentation-adapter.js';
 import { renderStructuredDoc } from './structured-doc-ui.js';
-import { showDiff, closeDiff } from './diff-view.js';
 import { copyCode, downloadCode, copyMarkdown, downloadText, toast } from './actions.js';
 import { loadHistory, pushHistory, clearHistory } from './history.js';
 import { loadAcademyConfig, updateAcademyCta } from './academy-cta.js';
 import { initWeeklyTips } from './weekly-tips.js';
+import { initEcosystem } from './ecosystem.js';
+import { initDisclosures, setDisclosureOpen } from './disclosure.js';
+import { initAccountPro } from './account-pro.js';
+import { createEl } from './dom-safe.js';
 import { DOC_LANGUAGES, DEFAULT_DOC_LANGUAGE } from '../../config/documentation-languages.js';
 import { initGa4Consent } from './ga4-consent.js';
 
@@ -21,18 +24,31 @@ const SAMPLES = {
   python: "def calcular_margen(ingresos: float, costos: float) -> float:\n\tif ingresos <= 0:\n\t\treturn 0.0\n\treturn round((ingresos - costos) / ingresos * 100, 2)\n",
   javascript: "export const calcularTotal=(items,tax=0.16)=>{const subtotal=items.reduce((acc,i)=>acc+i.price*i.qty,0);return Number((subtotal*(1+tax)).toFixed(2));};",
   typescript: "interface OrderItem{sku:string;price:number;qty:number}export function summarize(items:OrderItem[]):number{return items.reduce((a,b)=>a+b.price*b.qty,0);}",
-  json: '{"service":"jw-code-formatter","version":1,"languages":["python","javascript","typescript","sql","dax","java","csharp","php","json","yaml"],"clientSide":true}',
+  json: '{"service":"jw-code-formatter","version":2,"languages":["python","javascript","typescript","sql","dax","java","csharp","php","json","yaml"],"clientSide":true}',
   yaml: "service: jw-code-formatter\nclient_side: true\nlanguages:\n  - python\n  - sql\n  - dax\n",
   java: "public class FormatterDemo {\n\tpublic static void main(String[] args) {\n\t\tSystem.out.println(\"JW Code Formatter\");\n\t}\n}\n",
   csharp: "using System;\nnamespace Demo {\n\tpublic class Program {\n\t\tpublic static void Main() { Console.WriteLine(\"JW Code Formatter\"); }\n\t}\n}\n",
   php: "<?php\nfunction greet(string $name): string {\n\treturn \"Hola, {$name}\";\n}\n",
 };
 
-const THEME_KEY = 'p12.theme';
+const THEME_KEY = 'cf.theme';
 let lastOriginal = '';
 let lastFormatted = '';
 let lastLang = 'sql';
 let lastJsonDoc = null;
+let lastStatusKey = 'readyStatus';
+let lastStatusVars = {};
+let lastStatusError = false;
+let fallbackCode = SAMPLES.sql;
+
+let editorApi = {
+  getCode: () => fallbackCode,
+  setCode: (code) => {
+    fallbackCode = String(code ?? '');
+  },
+  setLanguage: () => {},
+};
+let diffApi = null;
 
 function initTheme() {
   const btn = document.getElementById('cf-theme-toggle');
@@ -45,7 +61,7 @@ function initTheme() {
   };
   let saved = 'light';
   try {
-    saved = localStorage.getItem(THEME_KEY) || 'light';
+    saved = localStorage.getItem(THEME_KEY) || localStorage.getItem('p12.theme') || 'light';
   } catch {
     /* ignorar */
   }
@@ -61,64 +77,94 @@ function initTheme() {
   });
 }
 
+function initMobileNav() {
+  const toggleBtn = document.getElementById('cf-nav-toggle');
+  const drawer = document.getElementById('cf-mobile-nav');
+  if (!toggleBtn || !drawer) return;
+
+  const setOpen = (open) => {
+    drawer.hidden = !open;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  toggleBtn.addEventListener('click', () => {
+    setOpen(drawer.hidden);
+  });
+
+  drawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && !drawer.hidden) {
+      setOpen(false);
+      toggleBtn.focus();
+    }
+  });
+}
+
 function populateDocSelectors() {
   const docLangSel = document.getElementById('cf-doc-lang');
   if (docLangSel) {
+    const prev = docLangSel.value || DEFAULT_DOC_LANGUAGE;
     docLangSel.replaceChildren(
       ...Object.entries(DOC_LANGUAGES).map(([code, meta]) =>
-        Object.assign(document.createElement('option'), {
+        createEl('option', {
           value: code,
           textContent: meta.label,
-          selected: code === DEFAULT_DOC_LANGUAGE,
+          selected: code === prev,
         }),
       ),
     );
   }
   const detailSel = document.getElementById('cf-detail');
   if (detailSel) {
-    const opts = [Object.assign(document.createElement('option'), { value: 'basic', textContent: t('detailBasic') })];
-    if (isFeatureOn('extended_detail')) {
-      opts.push(Object.assign(document.createElement('option'), { value: 'extended', textContent: t('detailExtended') }));
-    }
+    const prev = detailSel.value || 'basic';
+    const opts = [
+      createEl('option', { value: 'basic', textContent: t('detailBasic'), selected: prev === 'basic' }),
+      createEl('option', { value: 'extended', textContent: t('detailExtended'), selected: prev === 'extended' }),
+    ];
     detailSel.replaceChildren(...opts);
   }
 }
 
-function setStatus(message, isError = false) {
+function setStatusKey(key, vars = {}, isError = false) {
+  lastStatusKey = key;
+  lastStatusVars = vars;
+  lastStatusError = isError;
   const bar = document.getElementById('cf-status-bar');
   const msg = document.getElementById('cf-status-msg');
   if (!bar || !msg) return;
-  msg.textContent = message;
+  msg.textContent = t(key, vars);
   bar.classList.toggle('cf-status-bar--error', isError);
 }
 
 function renderHistory() {
   const listEl = document.getElementById('cf-history-list');
+  const countEl = document.getElementById('cf-history-count');
   if (!listEl) return;
   const items = loadHistory();
+  if (countEl) countEl.textContent = String(items.length);
   if (!items.length) {
-    const empty = document.createElement('li');
-    empty.className = 'cf-muted';
-    empty.textContent = t('historyEmpty');
-    listEl.replaceChildren(empty);
+    listEl.replaceChildren(createEl('li', { className: 'cf-muted', textContent: t('historyEmpty') }));
     return;
   }
   listEl.replaceChildren(
     ...items.map((item) => {
-      const li = document.createElement('li');
-      li.className = 'cf-history__item';
-      const badge = document.createElement('span');
-      badge.className = 'cf-badge cf-badge--neutral';
-      badge.textContent = LANG_LABELS[item.lang] || item.lang;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cf-history__btn';
-      btn.textContent = item.code.replace(/\s+/g, ' ').slice(0, 72);
+      const btn = createEl('button', {
+        type: 'button',
+        className: 'cf-history__btn',
+        textContent: item.code.replace(/\s+/g, ' ').slice(0, 72),
+      });
       btn.addEventListener('click', () => {
         loadSnippetInEditor({ lang: item.lang, code: item.code });
       });
-      li.append(badge, btn);
-      return li;
+      return createEl(
+        'li',
+        { className: 'cf-history__item' },
+        createEl('span', { className: 'cf-badge cf-badge--neutral', textContent: LANG_LABELS[item.lang] || item.lang }),
+        btn,
+      );
     }),
   );
 }
@@ -143,22 +189,22 @@ function loadSnippetInEditor({ lang: codeLang, code }) {
   const sel = document.getElementById('cf-language');
   if (sel && codeLang && LANG_LABELS[codeLang]) {
     sel.value = codeLang;
-    setLanguage(codeLang);
+    editorApi.setLanguage(codeLang);
     updateAcademyCta(codeLang);
   }
-  setCode(code);
-  setStatus(t('readyStatus'));
+  editorApi.setCode(code);
+  setStatusKey('readyStatus');
 }
 
 async function runFormat() {
-  const raw = getCode();
+  const raw = editorApi.getCode();
   if (!raw.trim()) {
     toast(t('noCode'));
     return;
   }
   const activeLang = resolveActiveLang(raw);
   lastLang = activeLang;
-  setLanguage(activeLang);
+  editorApi.setLanguage(activeLang);
   updateAcademyCta(activeLang);
 
   const sdPanel = document.getElementById('cf-structured-doc');
@@ -190,7 +236,7 @@ async function runFormat() {
 
     lastOriginal = raw;
     lastFormatted = finalCode;
-    setCode(finalCode);
+    editorApi.setCode(finalCode);
 
     const diffBtn = document.getElementById('cf-diff');
     if (diffBtn) diffBtn.disabled = lastOriginal === lastFormatted;
@@ -199,60 +245,55 @@ async function runFormat() {
     renderHistory();
 
     const langName = LANG_LABELS[activeLang] || activeLang;
-    setStatus(
-      docCount > 0
-        ? t('formattedWithDocs', { engine, lang: langName, n: docCount })
-        : t('formattedOk', { engine, lang: langName }),
-    );
+    if (docCount > 0) {
+      setStatusKey('formattedWithDocs', { engine, lang: langName, n: docCount });
+    } else {
+      setStatusKey('formattedOk', { engine, lang: langName });
+    }
   } catch (err) {
-    setStatus(t('formatError', { msg: err.message || String(err) }), true);
+    setStatusKey('formatError', { msg: err.message || String(err) }, true);
   }
 }
 
-async function hydrateNetworkLinks() {
+async function mountEditorAsync() {
+  const editorMount = document.getElementById('cf-editor');
+  if (!editorMount) return;
   try {
-    const res = await fetch(new URL('../../config/site.config.json', import.meta.url), { cache: 'no-cache' });
-    if (!res.ok) return;
-    const cfg = await res.json();
-    const p001 = document.getElementById('p12-net-p001-link');
-    const p011 = document.getElementById('p12-net-p011-link');
-    const p013 = document.getElementById('p12-net-p013-link');
-    if (p001 && cfg?.ecosystem?.corporate?.url) p001.setAttribute('href', cfg.ecosystem.corporate.url);
-    if (p011 && cfg?.ecosystem?.academy?.url) p011.setAttribute('href', cfg.ecosystem.academy.url);
-    if (p013 && cfg?.ecosystem?.fx?.url) p013.setAttribute('href', cfg.ecosystem.fx.url);
+    const mod = await import('./editor.js');
+    mod.initEditor(editorMount, fallbackCode);
+    mod.setLanguage(lastLang);
+    editorApi = {
+      getCode: mod.getCode,
+      setCode: mod.setCode,
+      setLanguage: mod.setLanguage,
+    };
   } catch {
-    /* conserva enlaces estáticos del HTML */
+    /* degradación silenciosa si CDN esm.sh no responde */
   }
 }
 
 async function boot() {
-  await featuresReady;
+  // 1. UI interactiva inmediata (independiente de CDN)
   initTheme();
+  initMobileNav();
+  setupLangSelector(document.getElementById('cf-ui-lang'));
   applyI18n();
-  await setupLangSelector(document.getElementById('cf-ui-lang'));
   populateDocSelectors();
-  await Promise.all([loadAcademyConfig(), hydrateNetworkLinks()]);
-
-  const editorMount = document.getElementById('cf-editor');
-  initEditor(editorMount, SAMPLES.sql);
-  setLanguage('sql');
+  initEcosystem();
+  initAccountPro();
+  initDisclosures();
   updateAcademyCta('sql');
-  setStatus(t('readyStatus'));
+  setStatusKey('readyStatus');
   renderHistory();
-
-  if (hasCommercialFeatures() && isFeatureOn('ai_autodoc')) {
-    import('./pro/pro-panel.js')
-      .then((m) => m.initProPanel?.())
-      .catch(() => {});
-  }
 
   document.getElementById('cf-language')?.addEventListener('change', (e) => {
     const v = e.target.value;
     if (v !== 'auto') {
-      setLanguage(v);
+      lastLang = v;
+      editorApi.setLanguage(v);
       updateAcademyCta(v);
     } else {
-      updateAcademyCta(detectLanguage(getCode()));
+      updateAcademyCta(detectLanguage(editorApi.getCode()));
     }
   });
 
@@ -263,19 +304,20 @@ async function boot() {
     loadSnippetInEditor({ lang: targetLang, code: SAMPLES[targetLang] || SAMPLES.sql });
   });
   document.getElementById('cf-clear')?.addEventListener('click', () => {
-    setCode('');
-    setStatus(t('readyStatus'));
+    editorApi.setCode('');
+    setStatusKey('readyStatus');
   });
 
-  document.getElementById('cf-copy')?.addEventListener('click', () => copyCode(getCode()));
-  document.getElementById('cf-download')?.addEventListener('click', () => downloadCode(getCode(), lastLang));
-  document.getElementById('cf-copy-md')?.addEventListener('click', () => copyMarkdown(getCode(), lastLang));
+  document.getElementById('cf-copy')?.addEventListener('click', () => copyCode(editorApi.getCode()));
+  document.getElementById('cf-download')?.addEventListener('click', () => downloadCode(editorApi.getCode(), lastLang));
+  document.getElementById('cf-copy-md')?.addEventListener('click', () => copyMarkdown(editorApi.getCode(), lastLang));
 
   const diffPanel = document.getElementById('cf-diff-panel');
   const diffBody = document.getElementById('cf-diff-body');
   document.getElementById('cf-diff')?.addEventListener('click', async () => {
     if (!diffPanel || !diffBody) return;
-    const changed = await showDiff(diffBody, { original: lastOriginal, result: lastFormatted, lang: lastLang });
+    if (!diffApi) diffApi = await import('./diff-view.js');
+    const changed = await diffApi.showDiff(diffBody, { original: lastOriginal, result: lastFormatted, lang: lastLang });
     if (!changed) {
       toast(t('noDiff'));
       return;
@@ -283,17 +325,17 @@ async function boot() {
     diffPanel.hidden = false;
   });
   document.getElementById('cf-diff-restore')?.addEventListener('click', () => {
-    setCode(lastOriginal);
-    closeDiff();
+    editorApi.setCode(lastOriginal);
+    diffApi?.closeDiff?.();
     if (diffPanel) diffPanel.hidden = true;
   });
   document.getElementById('cf-diff-apply')?.addEventListener('click', () => {
-    setCode(lastFormatted);
-    closeDiff();
+    editorApi.setCode(lastFormatted);
+    diffApi?.closeDiff?.();
     if (diffPanel) diffPanel.hidden = true;
   });
   document.getElementById('cf-diff-close')?.addEventListener('click', () => {
-    closeDiff();
+    diffApi?.closeDiff?.();
     if (diffPanel) diffPanel.hidden = true;
   });
 
@@ -325,15 +367,30 @@ async function boot() {
 
   document.addEventListener('cf:lang', () => {
     populateDocSelectors();
-    updateAcademyCta(document.getElementById('cf-language')?.value === 'auto' ? lastLang : document.getElementById('cf-language')?.value);
+    const selVal = document.getElementById('cf-language')?.value;
+    updateAcademyCta(selVal === 'auto' ? lastLang : selVal);
     renderHistory();
+    setStatusKey(lastStatusKey, lastStatusVars, lastStatusError);
   });
 
-  await initWeeklyTips({ onLoadSnippet: loadSnippetInEditor });
+  // 2. Cargas asíncronas en paralelo (Weekly Tips, config, features, CodeMirror 6)
+  await Promise.allSettled([
+    featuresReady,
+    loadAcademyConfig(),
+    initWeeklyTips({ onLoadSnippet: loadSnippetInEditor }),
+    mountEditorAsync(),
+  ]);
+
+  try {
+    const tipParam = new URLSearchParams(location.search).get('tip');
+    if (tipParam) setDisclosureOpen('cf-tips-panel', true);
+  } catch {
+    /* ignorar */
+  }
 }
 
 boot().catch((err) => {
-  setStatus(`Init error: ${err.message}`, true);
+  setStatusKey('formatError', { msg: err.message || String(err) }, true);
 });
 
 initGa4Consent();

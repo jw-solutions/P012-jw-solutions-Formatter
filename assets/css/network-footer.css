@@ -1,8 +1,8 @@
-/* Pie de página "+ jw-solutions" (1 fila x 4 columnas, adaptado a tokens claro/oscuro de Code Formatter) */
+/* Franja de ecosistema unificada "+ jw-solutions" (1x4 sobre #0F172A con borde #1E293B) */
 .p12-network-footer {
-  border-top: 1px solid var(--p12-border);
-  background: var(--p12-bg);
-  color: var(--p12-text);
+  border-top: 1px solid #1e293b;
+  background: #0b111e;
+  color: #f8fafc;
   padding: 2.25rem 0 1.75rem;
 }
 
@@ -35,7 +35,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--p12-primary);
+  color: #22d3ee;
   font-size: 1.55em;
   font-weight: 900;
   line-height: 0.72;
@@ -45,20 +45,20 @@
 .p12-network-brand {
   display: inline-flex;
   align-items: center;
-  color: var(--p12-pro);
+  color: #3b82f6;
 }
 
 .p12-network-subtitle {
   margin: 0;
   font-size: 0.875rem;
-  color: var(--p12-text-muted);
+  color: #94a3b8;
 }
 
 .ecosystem-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--p12-surface);
-  border: 1px solid var(--p12-border);
+  background: #0f172a;
+  border: 1px solid #1e293b;
   border-radius: var(--p12-radius);
   position: relative;
 }
@@ -77,7 +77,7 @@
 
 .eco-item {
   position: relative;
-  border-right: 1px solid var(--p12-border);
+  border-right: 1px solid #1e293b;
 }
 
 .eco-item:last-child {
@@ -89,17 +89,28 @@
     border-right: none;
   }
   .eco-item:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--p12-border);
+    border-bottom: 1px solid #1e293b;
   }
 }
 
 @media (max-width: 520px) {
   .eco-item {
     border-right: none;
-    border-bottom: 1px solid var(--p12-border);
+    border-bottom: 1px solid #1e293b;
   }
   .eco-item:last-child {
     border-bottom: none;
+  }
+  .eco-link {
+    gap: 0.5rem;
+    padding: 0.7rem 0.85rem;
+  }
+  .eco-name {
+    font-size: 0.88rem;
+  }
+  .eco-tag {
+    font-size: 0.66rem;
+    padding: 0.18rem 0.45rem;
   }
 }
 
@@ -112,25 +123,30 @@
   min-height: 58px;
   padding: 0.75rem 0.95rem;
   text-decoration: none;
-  color: var(--p12-text-muted);
+  color: #cbd5e1;
   background: transparent;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
+.eco-link--provisional {
+  cursor: default;
+  color: #94a3b8;
+}
+
 .eco-link:hover,
 .eco-link:focus-visible {
-  background: var(--p12-surface-alt);
-  color: var(--p12-text);
+  background: #172554;
+  color: #ffffff;
   outline: none;
 }
 
 .eco-link:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--p12-primary);
+  box-shadow: inset 0 0 0 2px #22d3ee;
 }
 
 .eco-item.is-current .eco-link {
-  box-shadow: inset 0 2px 0 0 var(--p12-pro);
-  color: var(--p12-text);
+  box-shadow: inset 0 2px 0 0 #22d3ee;
+  color: #ffffff;
 }
 
 .eco-left {
@@ -144,7 +160,7 @@
   width: 26px;
   height: 26px;
   flex-shrink: 0;
-  color: var(--p12-text-muted);
+  color: #cbd5e1;
   opacity: 0.65;
   transition: opacity 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
@@ -152,13 +168,19 @@
 .eco-link:hover .eco-logo,
 .eco-link:focus-visible .eco-logo {
   opacity: 1;
-  color: var(--p12-primary);
+  color: #22d3ee;
   transform: translateY(-1px);
+}
+
+.eco-item.is-current .eco-logo {
+  opacity: 0.9;
+  color: #22d3ee;
 }
 
 .eco-item.is-current .eco-link:hover .eco-logo,
 .eco-item.is-current .eco-link:focus-visible .eco-logo {
-  color: var(--p12-pro);
+  opacity: 1;
+  color: #3b82f6;
 }
 
 .eco-name {
@@ -178,9 +200,9 @@
   letter-spacing: 0.04em;
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
-  background: var(--p12-surface-alt);
-  color: var(--p12-text-muted);
-  border: 1px solid var(--p12-border);
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid #334155;
   white-space: nowrap;
   flex-shrink: 0;
   transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
@@ -188,15 +210,15 @@
 
 .eco-link:hover .eco-tag,
 .eco-link:focus-visible .eco-tag {
-  background: var(--p12-primary-soft);
-  color: var(--p12-primary);
-  border-color: var(--p12-primary);
+  background: rgba(34, 211, 238, 0.15);
+  color: #22d3ee;
+  border-color: #22d3ee;
 }
 
 .eco-item.is-current .eco-tag {
-  background: var(--p12-pro-soft);
-  color: var(--p12-pro);
-  border-color: var(--p12-pro);
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+  border-color: #3b82f6;
 }
 
 .eco-tooltip {
@@ -208,10 +230,10 @@
   max-width: 260px;
   padding: 0.65rem 0.8rem;
   border-radius: 8px;
-  background: var(--p12-code-bg);
-  color: var(--p12-code-text);
-  border: 1px solid var(--p12-primary);
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+  background: #0b111e;
+  color: #f1f5f9;
+  border: 1px solid #22d3ee;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   font-size: 0.8rem;
   line-height: 1.4;
   pointer-events: none;
@@ -253,15 +275,29 @@
   gap: 1rem;
   flex-wrap: wrap;
   padding-top: 1.15rem;
-  border-top: 1px solid var(--p12-border);
+  border-top: 1px solid #1e293b;
   font-size: 0.82rem;
-  color: var(--p12-text-muted);
+  color: #94a3b8;
+}
+
+.p12-footer-legal p {
+  margin: 0;
 }
 
 .p12-footer-legal__links {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+}
+
+.p12-footer-legal__links a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.p12-footer-legal__links a:hover {
+  color: #22d3ee;
+  text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: reduce) {

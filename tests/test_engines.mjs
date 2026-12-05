@@ -70,21 +70,20 @@ test('los 7 archivos de locales tienen paridad de claves con es.js', async () =>
   }
 });
 
-test('site.config.json y academy-cta mantienen ecosistema limpio (P011/P013 confirmados, 0 P014)', () => {
+test('site.config.json y academy-cta mantienen ecosistema limpio (TasaKambio provisional, 0 códigos internos)', () => {
   const raw = readFileSync(new URL('../config/site.config.json', import.meta.url), 'utf8');
-  assert.doesNotMatch(raw, /segubot|p014/i);
+  assert.doesNotMatch(raw, /\bP0\d{2}\b/i);
   const cfg = JSON.parse(raw);
   assert.equal(cfg.domain, 'https://formatter.jw-solutions.com');
   assert.equal(cfg.domainStatus, 'confirmed');
-  assert.equal(cfg.ecosystem.corporate.id, 'P001');
-  assert.equal(cfg.ecosystem.academy.id, 'P011');
-  assert.equal(cfg.ecosystem.fx.id, 'P013');
-  assert.equal(cfg.ecosystem.fx.name, 'RateCents');
-  assert.equal(cfg.ecosystem.fx.status, 'confirmed');
-  assert.equal(cfg.ecosystem.fx.url, 'https://ratecents.jw-solutions.com');
+  assert.equal(cfg.ecosystem.corporate.url, 'https://jw-solutions.com');
+  assert.equal(cfg.ecosystem.academy.url, 'https://codelab.jw-solutions.com');
+  assert.equal(cfg.ecosystem.fx.name, 'TasaKambio');
+  assert.equal(cfg.ecosystem.fx.status, 'provisional');
+  assert.equal(cfg.ecosystem.fx.url, null);
 
   const url = buildAcademyUrl('python');
   assert.match(url, /^https:\/\/codelab\.jw-solutions\.com\//);
   assert.match(url, /topic=python/);
-  assert.match(url, /utm_source=p012_formatter/);
+  assert.match(url, /utm_source=jw_formatter/);
 });

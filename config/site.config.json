@@ -1,5 +1,5 @@
 {
-  "project": "P012-jw-solutions-Formatter",
+  "project": "jw-code-formatter",
   "brandName": "JW Code Formatter",
   "tagline": "Code Formatter & Auto-Doc AI",
   "domain": "https://formatter.jw-solutions.com",
@@ -8,23 +8,29 @@
   "newsletterEndpoint": "https://api.jw-solutions.com/api/newsletter/subscribe",
   "ecosystem": {
     "corporate": {
-      "id": "P001",
-      "name": "jw-solutions.com",
+      "id": "hub",
+      "name": "JW Solutions",
       "url": "https://jw-solutions.com",
       "status": "active"
     },
     "academy": {
-      "id": "P011",
-      "name": "CodeLab Studio",
+      "id": "academy",
+      "name": "CodeLabStudio",
       "url": "https://codelab.jw-solutions.com",
       "fallbackUrl": "https://jw-solutions.com/#contacto",
       "status": "confirmed"
     },
-    "fx": {
-      "id": "P013",
-      "name": "RateCents",
-      "url": "https://ratecents.jw-solutions.com",
+    "formatter": {
+      "id": "formatter",
+      "name": "JW Code Formatter",
+      "url": "https://formatter.jw-solutions.com",
       "status": "confirmed"
+    },
+    "fx": {
+      "id": "calculator",
+      "name": "TasaKambio",
+      "url": null,
+      "status": "provisional"
     }
   }
 }

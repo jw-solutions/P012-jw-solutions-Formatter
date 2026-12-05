@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "project": "P012-jw-solutions-Formatter",
+  "version": 2,
+  "project": "jw-code-formatter",
   "tips": [
     {
       "slug": "dax-var-return-formatting",
@@ -93,7 +93,7 @@
       "category": "JSON RFC 8259",
       "title": "JSON estricto RFC 8259: documentación externa sin romper parsers",
       "excerpt": "Evita comas finales y comentarios no estándar en configuraciones críticas generando anexos Markdown/JSON externos.",
-      "snippet": "{\n  \"project\": \"P012-jw-solutions-Formatter\",\n  \"strictRfc8259\": true,\n  \"maxBytes\": 16384,\n  \"engines\": [\"Prettier\", \"sql-formatter\", \"JSON\"]\n}",
+      "snippet": "{\n  \"service\": \"jw-code-formatter\",\n  \"strictRfc8259\": true,\n  \"maxBytes\": 16384,\n  \"engines\": [\"Prettier\", \"sql-formatter\", \"JSON\"]\n}",
       "i18n": {
         "es": {
           "title": "JSON estricto RFC 8259: documentación externa sin romper parsers",

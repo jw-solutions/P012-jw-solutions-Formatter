@@ -1,4 +1,4 @@
-// CTAs contextuales hacia la Academia (P011-jw-solutions-CodeLabStudio) según el lenguaje activo.
+// CTAs contextuales hacia CodeLabStudio según el lenguaje activo.
 import { LANG_LABELS } from './detect.js';
 import { t, lang } from './i18n.js';
 
@@ -18,7 +18,7 @@ export async function loadAcademyConfig() {
 
 export function buildAcademyUrl(codeLang) {
   const url = new URL(academyBaseUrl);
-  url.searchParams.set('utm_source', 'p012_formatter');
+  url.searchParams.set('utm_source', 'jw_formatter');
   url.searchParams.set('utm_medium', 'contextual_cta');
   url.searchParams.set('lang', lang);
   if (codeLang && codeLang !== 'auto') {

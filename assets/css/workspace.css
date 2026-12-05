@@ -1,4 +1,4 @@
-/* Workspace minimalista inspirado en daxformatter.com + paneles P012 */
+/* Workspace minimalista inspirado en daxformatter.com + paneles de herramienta */
 .cf-main {
   padding: 1.5rem 0 2.5rem;
 }
@@ -278,7 +278,7 @@
   font-weight: 600;
 }
 
-/* Banda secundaria: CTA Academia (P011) + Historial */
+/* Banda secundaria: CTA Academia (CodeLabStudio) + Historial */
 .cf-workspace-grid {
   display: grid;
   grid-template-columns: 1.35fr 1fr;

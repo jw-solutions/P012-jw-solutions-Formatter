@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://formatter.jw-solutions.com/sitemap.xml

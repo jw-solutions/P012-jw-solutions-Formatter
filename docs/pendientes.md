@@ -1,4 +1,4 @@
-# Pendientes — P012-jw-solutions-Formatter
+# Pendientes — JW Code Formatter
 
 Estándar de Doble Semáforo:
 - **Progreso:** ✅ Completado | ⚠️ Atención/Duda | ⏳ En Proceso | 🧊 Pausado | ❓ Por Definir
@@ -6,29 +6,26 @@ Estándar de Doble Semáforo:
 
 ---
 
-## Cola Táctica — Sprint 1
+## Cola Táctica — Alineación Guía Maestra v2.0
 
 | ID | Tarea | Progreso | Detalle |
-| --- | --- | --- | --- |
-| T-01 | Auditar `/tools/code-formatter` y Vitrina Editorial en `P001` (solo lectura) | ✅ | Inventario extraído limpiamente sin intervenir `P001`. |
-| T-02 | Crear Tríada Documental y Manual de Marca P012 (WCAG 2.2 AA) | ✅ | `docs/ManualDeMarca.md` + `PlanDeTrabajo.md` + `MapaDelProyecto.md`. |
-| T-03 | Crear activos gráficos base SVG (favicon, logos claro/oscuro, OG, badge) | ✅ | `assets/brand/*.svg` ligeros y vectoriales. |
-| T-04 | Implementar motor de 10 lenguajes, CodeMirror 6 y soporte i18n 7 idiomas | ✅ | Prettier, sql-formatter, JSON estricto, normalizador, docstrings 7 idiomas. |
-| T-05 | Implementar interfaz minimalista estilo `daxformatter.com` + tema claro/oscuro | ✅ | Cero `style="..."` inline y cero `innerHTML`. |
-| T-06 | Integrar Plan PRO, CTAs Academia (`P011`), `Weekly Tips` (Bento + Top 5 + Newsletter) y footer `Explore More jw-solutions` | ✅ | `P013` marcado como provisional; `P014` estrictamente excluido. |
-| T-07 | Implementar `build_public.py`, `_headers` CSP y suite de pruebas (`pytest` + Node ESM) | ✅ | 0 fugas `data-cf-commercial` / `pay` en `dist-public/`. |
-| T-08 | Auditoría runtime y visual real en `8012` (completo) y `8013` (`dist-public/`) | ✅ | Corregidos CSP importmap SHA-256, `[hidden]` CSS y selectores; re-verificación 0 errores. |
-| T-09 | Preparar guía de enlace de salida `P001` → `P012` y red configurable `site.config.json` | ✅ | Documentado en `docs/GuiaEnlaceP001.md` sin intervenir `P001` ni `P014`. |
-| T-10 | Blindar pruebas de regresión runtime/CSP y crear `docs/GuiaDespliegueP012.md` | ✅ | 6/6 Python + 7/7 Node ESM OK; criterio CSP documentado en `ManualDeMarca.md`. |
+| --- | --- | :---: | --- |
+| T-01 | Vectorizar nuevo logotipo `{CF}` (`favicon.svg`, `logo-formatter.svg`, `logo-formatter-dark.svg`, `og-default.svg`) y generar `apple-touch-icon.png` (`180×180` sin EXIF) | ✅ | Completado (`2026-12-05`). Tokens Cian `#22D3EE` + Cobalto `#3B82F6` aplicados en `tokens.css` y `ManualDeMarca.md`. |
+| T-02 | Aplicar contención del Header (`>= 1080px`), `[hidden]`, `.nav-user-badge:empty` y `#cf-ui-lang` con 7 `<option>` estáticos | ✅ | Completado (`2026-12-05`). |
+| T-03 | Centralizar utilidades DOM en `dom-safe.js` y agregar divulgación progresiva (`disclosure.js`) en bloques secundarios | ✅ | Completado (`2026-12-05`). Historial, Planes y Weekly Tips colapsados por defecto (`aria-expanded="false"` + `hidden`). |
+| T-04 | Integrar `api-client.js` (CSRF en memoria, `credentials: 'include'`), `account-pro.js` y catálogo transparente Freemium → Pro (`30d/90d/365d` + Trial 7d) | ✅ | Completado (`2026-12-05`). Degradación elegante a `localStorage` sin red. |
+| T-05 | Implementar generador estático determinista `scripts/build_static_pages.py` con fuente única CSP, 5 páginas `/tips/<slug>/index.html`, `sitemap.xml` y `robots.txt` | ✅ | Completado (`2026-12-05`). Paridad CSP 1:1 con hash SHA-256 de `importmap`. |
+| T-06 | Unificar franja de ecosistema `+ jw-solutions` (`ecosystem.js` vía `createElementNS`, isotipo `{CF}`, TasaKambio provisional sin `<a>`) y re-traducción en vivo (`lastStatusKey`) | ✅ | Completado (`2026-12-05`). Paridad i18n 1:1 en 7 idiomas (`152` claves/locale, carga *lazy*). |
+| T-07 | Cerrar cruce bidireccional en `CodeLabStudio` (isotipo `{CF}`, 7 `<option>` estáticos, corte `16 KB UTF-8` en `dom-safe.js`) | ✅ | Completado (`2026-12-05`). `13` estáticos regenerados, `24/24` `node --check`, `24/24` tests OK. |
+| T-08 | Consolidar `tests/test_mvp_integrity.py`, validar presupuesto en 4 niveles y actualizar Tríada Documental + `GuiaEnlaceP001.md` | ✅ | Completado (`2026-12-05`). `30/30` `node --check`, `7/7` `test_engines.mjs`, `8/8` `test_mvp_integrity.py`. |
+| T-09 | Corregir 6 hallazgos móviles (Edge Android): modal `Vista rápida` + botón copiar + enlace `Leer guía →`, header 1 fila (`57.0px < 72px`) con `#cf-mobile-nav`, desacoplo async de CodeMirror 6, retiro de Newsletter por Cuenta Gratuita, Top Tips móvil sin aplastamiento y verificación en vivo `8012` (`390×844`) | ✅ | Completado (`2026-12-05`). `0px` overflow, `11/11` HTTP 200, foco devuelto en `<dialog>`, `0` `href="#"`, servidor `8012` detenido. |
 
 ---
 
 ## Pendientes Técnicos y Siguientes Pasos
 
 | ID | Hallazgo / Acción Pendiente | Severidad | Progreso | Notas |
-| --- | --- | --- | --- | --- |
-| PT-01 | Confirmar dominio definitivo de `P012` (`https://formatter.jw-solutions.com`) en `config/site.config.json` y metadatos | 🟡 | ✅ | Confirmado por [J] el 2026-11-29 (`domainStatus: "confirmed"`). |
-| PT-02 | Confirmar URL final de producción de `P011-jw-solutions-CodeLabStudio` (`https://codelab.jw-solutions.com`) | 🟡 | ✅ | Confirmado por [J] el 2026-11-29 (`status: "confirmed"`). |
-| PT-03 | Actualizar `P013` a **RateCents** (`https://ratecents.jw-solutions.com`) en `site.config.json`, footer y tests | 🟢 | ✅ | Completado el 2026-11-29 tras despliegue de `P013` en GitHub (`9ae8091`). |
-| PT-04 | Generar versión PNG (1200x630) de `assets/brand/og-default.svg` y `favicon.ico` / `apple-touch-icon.png` para scrapers sociales legacy | 🟢 | ⏳ | SVG listo como fuente maestra; rasterización opcional en pipeline CI. |
-| PT-05 | Enlazar `P012` desde `P001` (`https://formatter.jw-solutions.com`) | 🟢 | ✅ | Referencias ya actualizadas en `P001` (`origin/main`). |
+| --- | --- | :---: | :---: | --- |
+| PT-01 | Publicar rama raíz estática en Cloudflare Pages (`https://formatter.jw-solutions.com`) | 🟡 | ⏳ | `_headers`, `sitemap.xml`, `robots.txt` y `/tips/<slug>/index.html` listos; `0` impacto en VPS. |
+| PT-02 | Activar enlace de salida en el portal corporativo (`docs/GuiaEnlaceP001.md`) tras confirmar despliegue Edge | 🟢 | 🧊 | Documentado sin modificar el portal corporativo en este turno. |
+| PT-03 | Habilitar URL final de TasaKambio en `.ecosystem-strip` cuando salga de estado provisional | 🟢 | 🧊 | Mantenido actualmente sin etiqueta `<a>` ni URL activa. |

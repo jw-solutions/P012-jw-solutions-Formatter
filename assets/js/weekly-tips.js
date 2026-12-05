@@ -1,31 +1,12 @@
-// Vitrina Editorial "Weekly Tips" — Clon arquitectónico de P001 (Bento 60/40 + Top 5 + Sticky Newsletter)
-// 100% DOM seguro: cero innerHTML, cero estilos inline.
+// Vitrina Editorial "Weekly Tips" (Bento 60/40 + Top 5 + Bloque Cuenta/Academia)
+// 100% DOM seguro vía dom-safe.js: cero innerHTML, cero estilos inline.
 import { t, lang, intlLocale } from './i18n.js';
 import { LANG_LABELS } from './detect.js';
-import { toast } from './actions.js';
+import { copyCode, toast } from './actions.js';
+import { createEl, formatDateLocalized } from './dom-safe.js';
+import { setDisclosureOpen } from './disclosure.js';
 
 const MANIFEST_URL = new URL('../../content/weekly-tips/manifest.json', import.meta.url);
-
-const el = (tag, props = {}, ...children) => {
-  const node = document.createElement(tag);
-  Object.entries(props).forEach(([k, v]) => {
-    if (k === 'className') node.className = v;
-    else if (k === 'textContent') node.textContent = v;
-    else if (v !== undefined && v !== null) node.setAttribute(k, String(v));
-  });
-  node.append(...children);
-  return node;
-};
-
-function fmtDate(iso) {
-  try {
-    return new Intl.DateTimeFormat(intlLocale, { dateStyle: 'medium', timeZone: 'UTC' }).format(
-      new Date(`${iso}T00:00:00Z`),
-    );
-  } catch {
-    return iso;
-  }
-}
 
 function localizeTip(tip) {
   const tr = tip.i18n?.[lang] || tip.i18n?.en || tip.i18n?.es || {};
@@ -42,13 +23,15 @@ export async function initWeeklyTips({ onLoadSnippet } = {}) {
   const statusEl = document.getElementById('p12-tips-status');
   const bentoEl = document.getElementById('p12-tips-bento');
   const topListEl = document.getElementById('p12-tips-top-list');
+  const countBadge = document.getElementById('cf-tips-count');
   const modal = document.getElementById('p12-tip-modal');
-  const nlForm = document.getElementById('p12-nl-form');
 
   if (!bentoEl || !topListEl) return;
 
   let tips = [];
   let activeFilter = 'all';
+  let lastModalTrigger = null;
+  let activeModalTip = null;
 
   function filtered() {
     if (activeFilter === 'all') return tips;
@@ -57,32 +40,48 @@ export async function initWeeklyTips({ onLoadSnippet } = {}) {
     return tips.filter((x) => x.language === activeFilter);
   }
 
-  function openModal(tip) {
+  function closeModal() {
     if (!modal) return;
+    try {
+      if (typeof modal.close === 'function' && modal.open) {
+        modal.close();
+      } else {
+        modal.removeAttribute('open');
+      }
+    } catch {
+      modal.removeAttribute('open');
+    }
+    lastModalTrigger?.focus?.();
+  }
+
+  function openModal(tip, trigger) {
+    if (!modal || !tip) return;
+    activeModalTip = tip;
+    lastModalTrigger = trigger || document.activeElement || null;
     const loc = localizeTip(tip);
     const titleEl = document.getElementById('p12-tip-modal-title');
     const langEl = document.getElementById('p12-tip-modal-lang');
     const dateEl = document.getElementById('p12-tip-modal-date');
     const descEl = document.getElementById('p12-tip-modal-desc');
     const codeEl = document.getElementById('p12-tip-modal-code');
-    const loadBtn = document.getElementById('p12-tip-modal-load');
+    const pageLink = document.getElementById('p12-tip-modal-link');
 
     if (titleEl) titleEl.textContent = loc.title;
     if (langEl) langEl.textContent = LANG_LABELS[tip.language] || tip.language.toUpperCase();
-    if (dateEl) dateEl.textContent = fmtDate(tip.published_at);
+    if (dateEl) dateEl.textContent = formatDateLocalized(tip.published_at, intlLocale);
     if (descEl) descEl.textContent = loc.excerpt;
     if (codeEl) codeEl.textContent = tip.snippet || '';
-    if (loadBtn) {
-      loadBtn.onclick = () => {
-        if (typeof onLoadSnippet === 'function') {
-          onLoadSnippet({ lang: tip.language, code: tip.snippet });
-        }
-        modal.close();
-        toast(t('tipsLoaded'));
-        document.getElementById('cf-workspace')?.scrollIntoView({ behavior: 'smooth' });
-      };
+    if (pageLink) pageLink.setAttribute('href', `tips/${tip.slug}/index.html`);
+
+    try {
+      if (typeof modal.showModal === 'function') {
+        if (!modal.open) modal.showModal();
+      } else {
+        modal.setAttribute('open', '');
+      }
+    } catch {
+      modal.setAttribute('open', '');
     }
-    if (!modal.open) modal.showModal();
   }
 
   function renderFilters() {
@@ -96,7 +95,7 @@ export async function initWeeklyTips({ onLoadSnippet } = {}) {
     ];
     filtersEl.replaceChildren(
       ...defs.map(([key, label]) => {
-        const btn = el('button', {
+        const btn = createEl('button', {
           type: 'button',
           className: 'p12-pill',
           'aria-pressed': String(activeFilter === key),
@@ -104,6 +103,7 @@ export async function initWeeklyTips({ onLoadSnippet } = {}) {
         });
         btn.addEventListener('click', () => {
           activeFilter = key;
+          setDisclosureOpen('cf-tips-panel', true);
           renderFilters();
           renderEditorial();
         });
@@ -113,14 +113,7 @@ export async function initWeeklyTips({ onLoadSnippet } = {}) {
   }
 
   function buildActionRow(tip) {
-    const quickBtn = el('button', {
-      type: 'button',
-      className: 'cf-btn cf-btn--small',
-      textContent: t('tipsReadQuick'),
-    });
-    quickBtn.addEventListener('click', () => openModal(tip));
-
-    const tryBtn = el('button', {
+    const tryBtn = createEl('button', {
       type: 'button',
       className: 'cf-btn cf-btn--primary cf-btn--small',
       textContent: t('tipsLoadEditor'),
@@ -133,32 +126,47 @@ export async function initWeeklyTips({ onLoadSnippet } = {}) {
       document.getElementById('cf-workspace')?.scrollIntoView({ behavior: 'smooth' });
     });
 
-    return el('div', { className: 'p12-card-actions' }, tryBtn, quickBtn);
+    const quickBtn = createEl('button', {
+      type: 'button',
+      className: 'cf-btn cf-btn--small',
+      'data-tip-quick': tip.slug,
+      textContent: t('tipsReadQuick'),
+    });
+    quickBtn.addEventListener('click', () => openModal(tip, quickBtn));
+
+    const pageLink = createEl('a', {
+      className: 'cf-btn cf-btn--small',
+      href: `tips/${tip.slug}/index.html`,
+      textContent: t('tipsReadGuide'),
+    });
+
+    return createEl('div', { className: 'p12-card-actions' }, tryBtn, quickBtn, pageLink);
   }
 
   function renderEditorial() {
     const list = filtered();
     if (statusEl) statusEl.textContent = t('tipsStatusShowing', { n: list.length });
+    if (countBadge) countBadge.textContent = String(tips.length);
     if (!list.length) return;
 
     const [leadRaw, ...rest] = list;
     const lead = localizeTip(leadRaw);
-    const leadCode = el('pre', { className: 'p12-bento-code' }, el('code', { textContent: lead.snippet }));
-    const leadCard = el(
+    const leadCode = createEl('pre', { className: 'p12-bento-code' }, createEl('code', { textContent: lead.snippet }));
+    const leadCard = createEl(
       'article',
       { className: 'p12-bento-lead' },
-      el(
+      createEl(
         'div',
         {},
-        el(
+        createEl(
           'div',
           { className: 'p12-meta' },
-          el('span', { className: 'cf-badge', textContent: LANG_LABELS[lead.language] || lead.language }),
-          el('span', { textContent: lead.category }),
-          el('time', { datetime: lead.published_at, textContent: fmtDate(lead.published_at) }),
+          createEl('span', { className: 'cf-badge', textContent: LANG_LABELS[lead.language] || lead.language }),
+          createEl('span', { textContent: lead.category }),
+          createEl('time', { datetime: lead.published_at, textContent: formatDateLocalized(lead.published_at, intlLocale) }),
         ),
-        el('h3', { className: 'p12-lead-title', textContent: lead.title }),
-        el('p', { className: 'p12-excerpt', textContent: lead.excerpt }),
+        createEl('h3', { className: 'p12-lead-title', textContent: lead.title }),
+        createEl('p', { className: 'p12-excerpt', textContent: lead.excerpt }),
         leadCode,
       ),
       buildActionRow(leadRaw),
@@ -166,32 +174,31 @@ export async function initWeeklyTips({ onLoadSnippet } = {}) {
 
     const stackCards = rest.slice(0, 2).map((itemRaw) => {
       const item = localizeTip(itemRaw);
-      return el(
+      return createEl(
         'article',
         { className: 'p12-bento-subcard' },
-        el(
+        createEl(
           'div',
           {},
-          el(
+          createEl(
             'div',
             { className: 'p12-meta' },
-            el('span', { className: 'cf-badge', textContent: LANG_LABELS[item.language] || item.language }),
-            el('time', { datetime: item.published_at, textContent: fmtDate(item.published_at) }),
+            createEl('span', { className: 'cf-badge', textContent: LANG_LABELS[item.language] || item.language }),
+            createEl('time', { datetime: item.published_at, textContent: formatDateLocalized(item.published_at, intlLocale) }),
           ),
-          el('h3', { className: 'p12-sub-title', textContent: item.title }),
-          el('p', { className: 'p12-excerpt', textContent: item.excerpt }),
+          createEl('h3', { className: 'p12-sub-title', textContent: item.title }),
+          createEl('p', { className: 'p12-excerpt', textContent: item.excerpt }),
         ),
         buildActionRow(itemRaw),
       );
     });
 
-    bentoEl.replaceChildren(leadCard, el('div', { className: 'p12-bento-stack' }, ...stackCards));
+    bentoEl.replaceChildren(leadCard, createEl('div', { className: 'p12-bento-stack' }, ...stackCards));
 
-    // Top 5 Insights/Tips
     topListEl.replaceChildren(
       ...tips.slice(0, 5).map((itemRaw, idx) => {
         const item = localizeTip(itemRaw);
-        const btn = el('button', {
+        const btn = createEl('button', {
           type: 'button',
           className: 'cf-btn cf-btn--small',
           textContent: t('tipsLoadEditor'),
@@ -203,15 +210,19 @@ export async function initWeeklyTips({ onLoadSnippet } = {}) {
           toast(t('tipsLoaded'));
           document.getElementById('cf-workspace')?.scrollIntoView({ behavior: 'smooth' });
         });
-        return el(
+        return createEl(
           'li',
           { className: 'p12-insight-item' },
-          el('span', { className: 'p12-insight-rank', 'aria-hidden': 'true', textContent: String(idx + 1) }),
-          el(
+          createEl('span', { className: 'p12-insight-rank', 'aria-hidden': 'true', textContent: String(idx + 1) }),
+          createEl(
             'div',
-            {},
-            el('span', { className: 'cf-badge cf-badge--neutral', textContent: LANG_LABELS[item.language] || item.language }),
-            el('h4', { className: 'p12-insight-title', textContent: item.title }),
+            { className: 'p12-insight-body' },
+            createEl('span', { className: 'cf-badge cf-badge--neutral', textContent: LANG_LABELS[item.language] || item.language }),
+            createEl(
+              'h4',
+              { className: 'p12-insight-title' },
+              createEl('a', { href: `tips/${itemRaw.slug}/index.html`, textContent: item.title }),
+            ),
           ),
           btn,
         );
@@ -220,41 +231,24 @@ export async function initWeeklyTips({ onLoadSnippet } = {}) {
   }
 
   if (modal) {
-    modal.querySelectorAll('[data-cf-close]').forEach((b) => b.addEventListener('click', () => modal.close()));
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.close();
-    });
-  }
-
-  if (nlForm) {
-    nlForm.addEventListener('submit', async (e) => {
+    modal.querySelectorAll('[data-cf-close]').forEach((b) => b.addEventListener('click', closeModal));
+    modal.addEventListener('cancel', (e) => {
       e.preventDefault();
-      const emailInput = document.getElementById('p12-nl-email');
-      const statusOut = document.getElementById('p12-nl-status');
-      const hp = nlForm.querySelector('input[name="_gotcha"]');
-      if (hp && hp.value) return;
-      const email = String(emailInput?.value || '').trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        if (statusOut) statusOut.textContent = t('nlInvalid');
-        return;
+      closeModal();
+    });
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.getElementById('p12-tip-modal-copy')?.addEventListener('click', () => {
+      if (activeModalTip?.snippet) copyCode(activeModalTip.snippet);
+    });
+    document.getElementById('p12-tip-modal-load')?.addEventListener('click', () => {
+      if (activeModalTip && typeof onLoadSnippet === 'function') {
+        onLoadSnippet({ lang: activeModalTip.language, code: activeModalTip.snippet });
       }
-      const endpoint = document.querySelector('meta[name="cf-newsletter-endpoint"]')?.content || '';
-      if (!endpoint || location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
-        if (statusOut) statusOut.textContent = t('nlOffline');
-        nlForm.reset();
-        return;
-      }
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, channel: 'p012-formatter', lang }),
-        });
-        if (statusOut) statusOut.textContent = res.ok ? t('nlOk') : t('nlOffline');
-        if (res.ok) nlForm.reset();
-      } catch {
-        if (statusOut) statusOut.textContent = t('nlOffline');
-      }
+      closeModal();
+      toast(t('tipsLoaded'));
+      document.getElementById('cf-workspace')?.scrollIntoView({ behavior: 'smooth' });
     });
   }
 

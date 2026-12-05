@@ -1,7 +1,17 @@
-// Motor i18n reactivo para P012 en 7 idiomas: es, en, pt-BR, pt-PT, fr, de, it.
+// Motor i18n reactivo en 7 idiomas: es, en, pt-BR, pt-PT, fr, de, it (carga lazy bajo demanda).
 export const SUPPORTED_LANGS = ['es', 'en', 'pt-BR', 'pt-PT', 'fr', 'de', 'it'];
 export const MAX_CODE_BYTES = 16 * 1024;
 const UI_KEY = 'p12.ui_lang';
+
+const LANG_NAMES = {
+  es: 'Español',
+  en: 'English',
+  'pt-BR': 'Português (BR)',
+  'pt-PT': 'Português (PT)',
+  fr: 'Français',
+  de: 'Deutsch',
+  it: 'Italiano',
+};
 
 export function normalizeLang(raw) {
   const v = String(raw || '').trim().toLowerCase();
@@ -15,7 +25,7 @@ export function normalizeLang(raw) {
   );
 }
 
-function resolveLang() {
+export function resolveLang() {
   if (typeof location !== 'undefined') {
     try {
       const q = normalizeLang(new URLSearchParams(location.search).get('lang'));
@@ -26,8 +36,10 @@ function resolveLang() {
   }
   if (typeof localStorage !== 'undefined') {
     try {
-      const saved = normalizeLang(localStorage.getItem(UI_KEY));
-      if (saved) return saved;
+      for (const key of [UI_KEY, 'cls.ui_lang', 'jw_lang']) {
+        const saved = normalizeLang(localStorage.getItem(key));
+        if (saved) return saved;
+      }
     } catch {
       /* ignorar */
     }
@@ -77,7 +89,12 @@ export async function setLang(next) {
 export function applyI18n(root = document) {
   if (typeof document === 'undefined') return;
   document.documentElement.lang = lang;
-  document.title = t('pageTitle');
+  const titleKey = document.documentElement.dataset.pageTitleKey;
+  if (titleKey) {
+    document.title = t(titleKey);
+  } else if (!document.documentElement.dataset.staticTitle) {
+    document.title = t('pageTitle');
+  }
   root.querySelectorAll('[data-i18n]').forEach((el) => {
     el.textContent = t(el.dataset.i18n);
   });
@@ -89,19 +106,13 @@ export function applyI18n(root = document) {
   });
 }
 
-export async function setupLangSelector(select) {
+export function setupLangSelector(select) {
   if (!select) return;
-  const names = await Promise.all(
-    SUPPORTED_LANGS.map(async (l) => [
-      l,
-      l === lang ? messages.langName : (await import(`./locales/${l}.js`)).default.langName,
-    ]),
-  );
   select.replaceChildren(
-    ...names.map(([l, name]) =>
+    ...SUPPORTED_LANGS.map((l) =>
       Object.assign(document.createElement('option'), {
         value: l,
-        textContent: name,
+        textContent: LANG_NAMES[l] || l,
         selected: l === lang,
       }),
     ),
