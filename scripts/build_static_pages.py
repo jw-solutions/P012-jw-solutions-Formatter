@@ -248,7 +248,7 @@ def render_tip_page(tip: dict, csp_policy: str, rel_root: str = "../../") -> str
 
         <div class="ecosystem-strip" id="ecosystem-strip" data-home-href="{rel_root}index.html">
           <div class="eco-item">
-            <a id="eco-link-hub" class="eco-link" href="https://jw-solutions.com" target="_blank" rel="noopener noreferrer" aria-describedby="eco-tip-hub">
+            <a id="eco-link-hub" class="eco-link" href="https://jw-solutions.com/" target="_blank" rel="noopener noreferrer" aria-describedby="eco-tip-hub">
               <span class="eco-left">
                 <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
@@ -263,7 +263,7 @@ def render_tip_page(tip: dict, csp_policy: str, rel_root: str = "../../") -> str
           </div>
 
           <div class="eco-item">
-            <a id="eco-link-academy" class="eco-link" href="https://codelab.jw-solutions.com" target="_blank" rel="noopener noreferrer" aria-describedby="eco-tip-academy">
+            <a id="eco-link-academy" class="eco-link" href="https://codelab.jw-solutions.com/" target="_blank" rel="noopener noreferrer" aria-describedby="eco-tip-academy">
               <span class="eco-left">
                 <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="14" rx="2"></rect>
@@ -295,18 +295,17 @@ def render_tip_page(tip: dict, csp_policy: str, rel_root: str = "../../") -> str
           </div>
 
           <div class="eco-item">
-            <div id="eco-card-calculator" class="eco-link eco-link--provisional" tabindex="0" aria-describedby="eco-tip-calculator">
+            <a id="eco-link-calculator" class="eco-link" href="https://ratecents.jw-solutions.com/" target="_blank" rel="noopener noreferrer" aria-describedby="eco-tip-calculator">
               <span class="eco-left">
-                <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <polyline points="17 1 21 5 17 9"></polyline>
-                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-                  <polyline points="7 23 3 19 7 15"></polyline>
-                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                <svg class="eco-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+                  <path d="M11.5 6.8v10.4M14 9.6a3 3 0 1 0 0 4.8"></path>
+                  <circle cx="16.8" cy="12" r="1.1" fill="currentColor" stroke="none"></circle>
                 </svg>
-                <span class="eco-name">TasaKambio</span>
+                <span class="eco-name">RateCents</span>
               </span>
               <span class="eco-tag" data-i18n="ecoTagCalc">Calculadora</span>
-            </div>
+            </a>
             <div class="eco-tooltip" id="eco-tip-calculator" role="tooltip" data-i18n="ecoTipCalc">Calculadora cambiaria rápida y comparador de tasas en tiempo real.</div>
           </div>
         </div>

@@ -250,15 +250,17 @@ def test_header_disclosure_and_ecosystem_strip() -> None:
         h_txt = html_file.read_text(encoding="utf-8")
         assert 'href="#"' not in h_txt, f"Enlace muerto href='#' en {html_file.relative_to(ROOT)}"
 
-    # Ecosistema 1x4: TasaKambio provisional sin <a>
+    # Ecosistema 1x4: RateCents activo con enlace real e isotipo ¢ ·
     assert 'class="ecosystem-strip"' in index_html
     assert 'id="eco-link-hub"' in index_html
     assert 'id="eco-link-academy"' in index_html
     assert 'id="eco-link-formatter"' in index_html
     assert 'aria-current="page"' in index_html
-    assert 'id="eco-card-calculator"' in index_html
-    assert not re.search(r"<a[^>]*TasaKambio", index_html, re.IGNORECASE)
-    assert "ratecents" not in index_html.lower()
+    assert 'id="eco-link-calculator"' in index_html
+    assert 'href="https://ratecents.jw-solutions.com/"' in index_html
+    assert 'href="https://jw-solutions.com/"' in index_html
+    assert 'href="https://codelab.jw-solutions.com/"' in index_html
+    assert "TasaKambio" not in index_html
 
 
 def test_static_budget_four_levels() -> None:

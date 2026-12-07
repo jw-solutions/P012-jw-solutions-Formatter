@@ -1,7 +1,7 @@
 /**
  * Franja de ecosistema unificada "+ jw-solutions" (1x4).
  * Construida 100% vía createEl / createSvgEl (document.createElementNS).
- * TasaKambio se mantiene en estado provisional sin <a> ni URL activa.
+ * RateCents activo con enlace a https://ratecents.jw-solutions.com/ e isotipo ¢ ·.
  */
 import { createEl, createSvgEl, clearNode, safeUrl } from './dom-safe.js';
 import { t } from './i18n.js';
@@ -10,7 +10,7 @@ const ECO_SITES = [
   {
     id: 'hub',
     name: 'JW Solutions',
-    url: 'https://jw-solutions.com',
+    url: 'https://jw-solutions.com/',
     icon: 'hub',
     tagKey: 'ecoTagHub',
     tipKey: 'ecoTipHub',
@@ -20,7 +20,7 @@ const ECO_SITES = [
   {
     id: 'academy',
     name: 'CodeLabStudio',
-    url: 'https://codelab.jw-solutions.com',
+    url: 'https://codelab.jw-solutions.com/',
     icon: 'academy',
     tagKey: 'ecoTagAcademy',
     tipKey: 'ecoTipAcademy',
@@ -30,7 +30,7 @@ const ECO_SITES = [
   {
     id: 'formatter',
     name: 'JW Code Formatter',
-    url: 'https://formatter.jw-solutions.com',
+    url: 'https://formatter.jw-solutions.com/',
     icon: 'formatter',
     tagKey: 'ecoTagTool',
     tipKey: 'ecoTipTool',
@@ -39,13 +39,13 @@ const ECO_SITES = [
   },
   {
     id: 'calculator',
-    name: 'TasaKambio',
-    url: null,
+    name: 'RateCents',
+    url: 'https://ratecents.jw-solutions.com/',
     icon: 'calculator',
     tagKey: 'ecoTagCalc',
     tipKey: 'ecoTipCalc',
     current: false,
-    provisional: true,
+    provisional: false,
   },
 ];
 
@@ -92,10 +92,9 @@ function createEcoIcon(iconKey) {
       ['line', { x1: '8', y1: '21', x2: '16', y2: '21' }],
     ],
     calculator: [
-      ['polyline', { points: '17 1 21 5 17 9' }],
-      ['path', { d: 'M3 11V9a4 4 0 0 1 4-4h14' }],
-      ['polyline', { points: '7 23 3 19 7 15' }],
-      ['path', { d: 'M21 13v2a4 4 0 0 1-4 4H3' }],
+      ['rect', { x: '3', y: '3', width: '18', height: '18', rx: '4' }],
+      ['path', { d: 'M11.5 6.8v10.4M14 9.6a3 3 0 1 0 0 4.8', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }],
+      ['circle', { cx: '16.8', cy: '12', r: '1.1', fill: 'currentColor', stroke: 'none' }],
     ],
   }[iconKey] || [];
 

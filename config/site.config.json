@@ -10,27 +10,27 @@
     "corporate": {
       "id": "hub",
       "name": "JW Solutions",
-      "url": "https://jw-solutions.com",
+      "url": "https://jw-solutions.com/",
       "status": "active"
     },
     "academy": {
       "id": "academy",
       "name": "CodeLabStudio",
-      "url": "https://codelab.jw-solutions.com",
+      "url": "https://codelab.jw-solutions.com/",
       "fallbackUrl": "https://jw-solutions.com/#contacto",
       "status": "confirmed"
     },
     "formatter": {
       "id": "formatter",
       "name": "JW Code Formatter",
-      "url": "https://formatter.jw-solutions.com",
+      "url": "https://formatter.jw-solutions.com/",
       "status": "confirmed"
     },
     "fx": {
       "id": "calculator",
-      "name": "TasaKambio",
-      "url": null,
-      "status": "provisional"
+      "name": "RateCents",
+      "url": "https://ratecents.jw-solutions.com/",
+      "status": "active"
     }
   }
 }

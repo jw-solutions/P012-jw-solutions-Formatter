@@ -23,6 +23,9 @@
 ## Registro de Avances
 
 - **2026-11-29 (Sprints 1–5):** Inicialización del producto independiente, motor de 10 lenguajes, CodeMirror 6, i18n en 7 idiomas, confirmación de dominio `https://formatter.jw-solutions.com` y pruebas iniciales.
+- **2026-12-07 (Fase 8B — Activación de Enlace RateCents y Normalización de URLs del Ecosistema):**
+  - Convertida la cuarta tarjeta de `.ecosystem-strip` de provisional (`TasaKambio` sin `<a>`) a enlace activo **`RateCents`** (`https://ratecents.jw-solutions.com/`, `target="_blank" rel="noopener noreferrer"`) con isotipo oficial `¢ ·` en `assets/js/ecosystem.js`, `index.html`, `config/site.config.json` y `scripts/build_static_pages.py`.
+  - Normalizada barra final `/` en `https://jw-solutions.com/` y `https://codelab.jw-solutions.com/`; recompilados `tips/*/index.html` y `dist-public/`, actualizada suite `tests/test_mvp_integrity.py` y desplegado en Cloudflare Edge.
 - **2026-12-05 (Sprint 6 — Alineación Integral Guía Maestra v2.0 + Logotipo `{CF}` + Cruce CodeLabStudio):**
   - Vectorizado el nuevo isotipo `{CF}` en `favicon.svg`, `logo-formatter.svg`, `logo-formatter-dark.svg`, `og-default.svg` y generado `apple-touch-icon.png` (`180×180`, 0 EXIF).
   - Actualizados `tokens.css`, `base.css` (header `>= 1080px`, `[hidden]`, `.nav-user-badge:empty`, `#cf-ui-lang` 44px) y `network-footer.css` (`#0F172A` / `#1E293B`, `+` `#22D3EE`, `jw-solutions` `#3B82F6`).

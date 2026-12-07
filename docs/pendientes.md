@@ -29,4 +29,4 @@ Estándar de Doble Semáforo:
 | --- | --- | :---: | :---: | --- |
 | PT-01 | Publicar rama raíz estática en Cloudflare Workers (`https://formatter.jw-solutions.com`) | 🟡 | ✅ | Completado (`2026-12-05`). `wrangler.jsonc` + `.assetsignore` + `build_public.py` desplegados (`90a2d28`); verificado en vivo: `200 OK` en `/`, `/tips/*/index.html`, `/sitemap.xml`, `/robots.txt`, `{CF}` activo, `header=57.0px`, `overflow=0px`, `mobile_nav=True`, `quick_modal=True`, `focus_return=True`, `0` errores CSP. |
 | PT-02 | Activar enlace de salida en el portal corporativo (`docs/GuiaEnlaceP001.md`) tras confirmar despliegue Edge | 🟢 | 🧊 | Documentado sin modificar el portal corporativo en este turno. |
-| PT-03 | Habilitar URL final de TasaKambio en `.ecosystem-strip` cuando salga de estado provisional | 🟢 | 🧊 | Mantenido actualmente sin etiqueta `<a>` ni URL activa. |
+| PT-03 | Habilitar URL final de RateCents en `.ecosystem-strip` al salir de estado provisional | 🟢 | ✅ | Completado (`2026-12-07`, Fase 8B): enlace activo a `https://ratecents.jw-solutions.com/` con nombre `RateCents`, isotipo `¢ ·` y `/` normalizada en `jw-solutions.com/` y `codelab.jw-solutions.com/`. |
